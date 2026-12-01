@@ -1,0 +1,391 @@
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Step list */
+
+.list {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.section {
+  width: 100%;
+  padding: 10px 12px;
+  border: var(--panel-border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--panel-shadow);
+}
+
+.section.target {
+  outline: 2px solid var(--accent);
+  outline-offset: -5px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sectionHead h3 {
+  flex: 1;
+  font-size: 1.2rem;
+}
+
+.steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 10px;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--line);
+}
+
+.steps li.editing {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.stepLabel {
+  flex: none;
+  min-width: 3.2rem;
+  color: var(--text-dim);
+}
+
+.stepBtn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stepText {
+  flex: 1 1 8rem;
+}
+
+.rowActions {
+  display: flex;
+  flex: none;
+}
+
+.iconBtn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.iconBtn:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.iconBtn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.inline {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.inline :global(.input) {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Builder */
+
+.builder {
+  position: sticky;
+  top: 12px;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: var(--panel-border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--panel-shadow);
+}
+
+.builderHead h3 {
+  font-size: 1.3rem;
+}
+
+.labelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.segmented button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.segmented button + button {
+  border-left: 2px solid var(--outline);
+}
+
+.segmented button.on,
+.tool.on,
+:global(.btn).on {
+  background: var(--accent);
+  box-shadow: var(--shade);
+  color: var(--accent-text);
+}
+
+.num {
+  width: 76px;
+}
+
+.num :global(.input) {
+  min-height: 40px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.stepper > span:first-child {
+  margin-right: 4px;
+}
+
+.stepperValue {
+  min-width: 2ch;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.kept {
+  font-weight: 600;
+}
+
+.linkBtn {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.output {
+  min-height: 56px;
+  padding: 12px 14px;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.outLabel {
+  color: var(--text-dim);
+}
+
+.open {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.countOut {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.warning {
+  margin: -4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Stitch keys: chunky in-game buttons */
+.stitch {
+  --key: var(--panel-2);
+  min-height: 58px;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--key);
+  box-shadow:
+    var(--shade),
+    0 4px 0 var(--outline);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 0 var(--outline);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.stitch[data-st="inc"] {
+  --key: color-mix(in srgb, var(--done) 55%, var(--panel-2));
+}
+
+.stitch[data-st="dec"] {
+  --key: color-mix(in srgb, var(--warn) 55%, var(--panel-2));
+}
+
+.stitch:hover {
+  background: color-mix(in oklch, var(--key) 82%, white);
+}
+
+.stitch:active {
+  transform: translateY(3px);
+  box-shadow:
+    var(--shade),
+    0 1px 0 var(--outline);
+}
+
+.tools,
+.phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool,
+.phrase {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.phrase {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.tool:hover:not(:disabled),
+.phrase:hover {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.tool[aria-pressed="true"] {
+  background: var(--accent);
+  box-shadow: var(--shade);
+  color: var(--accent-text);
+}
+
+.tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.groupCtl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.times {
+  width: 70px;
+  min-height: 40px;
+}
+
+.extras {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.add {
+  flex: 1;
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .builder {
+    position: static;
+  }
+}

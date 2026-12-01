@@ -1,0 +1,67 @@
+.seq {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  vertical-align: middle;
+}
+
+.piece {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stitch {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.plain {
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.sep {
+  color: var(--text-dim);
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+/* "6× [SC INC]": the count, then the repeated stitches in a box */
+.rep {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.times {
+  margin-right: 4px;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 1px 9px;
+  border: 2px solid var(--line-strong);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.04);
+}
+
+@media print {
+  .times {
+    color: #000;
+  }
+
+  .group {
+    border-color: #888;
+    background: none;
+  }
+}

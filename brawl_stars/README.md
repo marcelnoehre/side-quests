@@ -49,8 +49,9 @@ If a fetch fails, the script exits with an error and keeps the existing data fil
 
 ## Hosting
 
-`.github/workflows/brawl-stars.yml` (at the repo root) runs every hour and on demand
-(Actions → Brawl Stars → Run workflow), and on every push that touches `brawl_stars/`. Each
+`.github/workflows/pages.yml` (at the repo root) builds all side quests and deploys them
+together, because GitHub Pages serves one site per repository. It runs every hour and on
+demand (Actions → Pages → Run workflow), and on every push that touches an app. Each
 run fetches fresh data and deploys it with the app to GitHub Pages at
 `marcel-noehre.de/side-quests/brawl-stars/` (short link `marcel-noehre.de/bs`, a redirect
 kept in the portfolio repo under `public/bs/`). The data is never committed; if a fetch

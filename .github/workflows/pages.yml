@@ -1,0 +1,96 @@
+# Side quests: builds every app and deploys them together to GitHub Pages.
+#
+#   /side-quests/brawl-stars/   Brawl Stars trophy grid (marcel-noehre.de/bs redirects here)
+#   /side-quests/crochet/       Crochet directions
+#
+# GitHub Pages serves one artifact per repository, so all apps have to be built and
+# uploaded in the same run; a workflow that deploys only one app would remove the others.
+#
+# Runs on demand and on pushes touching any app. The hourly Brawl Stars refresh is
+# triggered externally (cron-job.org → workflow_dispatch API on this file), because
+# GitHub's own `schedule` trigger was delayed or dropped most of the time. Every run
+# fetches fresh Brawl Stars data and ships it with the build; the data is never committed.
+# If any build or the fetch fails, the run fails and the live site keeps its previous
+# version.
+#
+# Needs the repository secret BRAWL_API_KEY (a key whitelisted for the RoyaleAPI proxy IP)
+# and Settings → Pages → Source set to "GitHub Actions".
+
+name: Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "brawl_stars/**"
+      - "crochet/**"
+      - ".github/workflows/pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            brawl_stars/package-lock.json
+            crochet/package-lock.json
+
+      # Brawl Stars trophy grid
+      - name: "Brawl Stars: install"
+        working-directory: brawl_stars
+        run: npm ci
+
+      - name: "Brawl Stars: fetch player data"
+        working-directory: brawl_stars
+        run: npm run fetch
+        env:
+          BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+
+      - name: "Brawl Stars: test and build"
+        working-directory: brawl_stars
+        run: npm test && npm run build
+
+      # Crochet directions
+      - name: "Crochet: install"
+        working-directory: crochet
+        run: npm ci
+
+      - name: "Crochet: lint, test and build"
+        working-directory: crochet
+        run: npm run lint && npm test && npm run build
+
+      # Each side quest gets its own folder on the Pages site.
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r brawl_stars/dist _site/brawl-stars
+          cp -r crochet/dist _site/crochet
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,12 @@
+.abbr {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+@media print {
+  .abbr {
+    text-decoration: none;
+  }
+}
