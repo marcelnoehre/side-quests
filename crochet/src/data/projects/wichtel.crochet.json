@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "id": "f33c3901-da69-451e-b8d7-ebb65f92266c",
+  "title": "Wichtel",
+  "terminology": "US",
+  "sections": [
+    {
+      "id": "ea5793c80b",
+      "title": "Körper (Grau)",
+      "steps": [
+        {
+          "id": "bd1a0b5203",
+          "label": "Rnd 1",
+          "text": "6 SC in magic ring",
+          "stitchCount": 6
+        },
+        {
+          "id": "c09041e708",
+          "label": "Rnd 2",
+          "text": "6 INC",
+          "stitchCount": 12
+        },
+        {
+          "id": "a9c4133e12",
+          "label": "Rnd 3",
+          "text": "(SC, INC) x 6",
+          "stitchCount": 18
+        },
+        {
+          "id": "3f9c444159",
+          "label": "Rnd 4",
+          "text": "(SC, INC, SC) x 6",
+          "stitchCount": 24
+        },
+        {
+          "id": "7a08142ca6",
+          "label": "Rnd 5",
+          "text": "(3SC, INC) x 6",
+          "stitchCount": 30
+        },
+        {
+          "id": "d7ac953e8b",
+          "label": "Rnd 6",
+          "text": "(4SC, INC) x 6",
+          "stitchCount": 36
+        },
+        {
+          "id": "1e2d3b2597",
+          "label": "Rnd 7",
+          "text": "(5SC, INC) x 6",
+          "stitchCount": 42
+        },
+        {
+          "id": "ada5364e7a",
+          "label": "Rnds 8-13",
+          "text": "42 SC",
+          "stitchCount": 42,
+          "repeat": 6
+        },
+        {
+          "id": "4eabc00f14",
+          "label": "Rnd 14",
+          "text": "(5SC, DEC) x 6",
+          "stitchCount": 36
+        },
+        {
+          "id": "a1dbaa4edd",
+          "label": "Rnds 15-16",
+          "text": "36 SC",
+          "stitchCount": 36,
+          "repeat": 2
+        },
+        {
+          "id": "2445754de0",
+          "label": "Rnd 17",
+          "text": "(4SC, DEC) x 6",
+          "stitchCount": 30
+        },
+        {
+          "id": "5b60b4a5d4",
+          "label": "Rnds 18-19",
+          "text": "30 SC",
+          "stitchCount": 30,
+          "repeat": 2
+        },
+        {
+          "id": "d7b0c23a88",
+          "text": "Ausstopfen und Faden lang lassen zum Annähen"
+        }
+      ]
+    },
+    {
+      "id": "8cccc91f4e",
+      "title": "Beine (2×, Rosa)",
+      "steps": [
+        {
+          "id": "7135e0602c",
+          "label": "Rnd 1",
+          "text": "6 SC in magic ring",
+          "stitchCount": 6
+        },
+        {
+          "id": "70372a6a6c",
+          "label": "Rnd 2",
+          "text": "6 INC",
+          "stitchCount": 12
+        },
+        {
+          "id": "7a007756f7",
+          "label": "Rnds 3-4",
+          "text": "12 SC",
+          "stitchCount": 12,
+          "repeat": 2
+        },
+        {
+          "id": "e9d59fa9a3",
+          "text": "Leicht ausstopfen"
+        },
+        {
+          "id": "34fa59497e",
+          "label": "Rnd 5",
+          "text": "6 DEC",
+          "stitchCount": 6
+        },
+        {
+          "id": "a7f7c83bfb",
+          "text": "Fertig ausstopfen und Faden lang lassen zum Annähen"
+        }
+      ]
+    },
+    {
+      "id": "95eccab093",
+      "title": "Nase (Beige)",
+      "steps": [
+        {
+          "id": "903b4d38d2",
+          "label": "Rnd 1",
+          "text": "5 SC in magic ring",
+          "stitchCount": 5
+        },
+        {
+          "id": "96dbc19c3b",
+          "label": "Rnd 2",
+          "text": "5 INC",
+          "stitchCount": 10
+        },
+        {
+          "id": "cb29851db9",
+          "label": "Rnds 3-4",
+          "text": "10 SC",
+          "stitchCount": 10,
+          "repeat": 2
+        },
+        {
+          "id": "be8522a59b",
+          "text": "Leicht ausstopfen"
+        },
+        {
+          "id": "4b1e3880ac",
+          "label": "Rnd 5",
+          "text": "5 DEC",
+          "stitchCount": 5
+        },
+        {
+          "id": "c6e68c273a",
+          "text": "Fertig ausstopfen und Faden lang lassen zum Annähen"
+        }
+      ]
+    },
+    {
+      "id": "0fd8068543",
+      "title": "Mütze (Rot)",
+      "steps": [
+        {
+          "id": "e4f38b2d9b",
+          "label": "Rnd 1",
+          "text": "5 SC in magic ring",
+          "stitchCount": 5
+        },
+        {
+          "id": "93c1fecf88",
+          "label": "Rnd 2",
+          "text": "5 INC",
+          "stitchCount": 10
+        },
+        {
+          "id": "f8266b9ede",
+          "label": "Rnds 3-4",
+          "text": "10 SC",
+          "stitchCount": 10,
+          "repeat": 2
+        },
+        {
+          "id": "ee36a55a52",
+          "label": "Rnd 5",
+          "text": "(5SC, INC) x 3",
+          "stitchCount": 15
+        },
+        {
+          "id": "65a2510ae5",
+          "label": "Rnds 6-7",
+          "text": "15 SC",
+          "stitchCount": 15,
+          "repeat": 2
+        },
+        {
+          "id": "fddc55b46c",
+          "label": "Rnd 8",
+          "text": "(2SC, INC) x 5",
+          "stitchCount": 20
+        },
+        {
+          "id": "659b548647",
+          "label": "Rnds 9-10",
+          "text": "20 SC",
+          "stitchCount": 20,
+          "repeat": 2
+        },
+        {
+          "id": "bddb8398c0",
+          "label": "Rnd 11",
+          "text": "(3SC, INC) x 5",
+          "stitchCount": 25
+        },
+        {
+          "id": "9b1246e1e8",
+          "label": "Rnds 12-13",
+          "text": "25 SC",
+          "stitchCount": 25,
+          "repeat": 2
+        },
+        {
+          "id": "78620cfae6",
+          "label": "Rnd 14",
+          "text": "(4SC, INC) x 5",
+          "stitchCount": 30
+        },
+        {
+          "id": "fd26497393",
+          "label": "Rnds 15-16",
+          "text": "30 SC",
+          "stitchCount": 30,
+          "repeat": 2
+        },
+        {
+          "id": "ab9c230949",
+          "label": "Rnd 17",
+          "text": "(5SC, INC) x 5",
+          "stitchCount": 35
+        },
+        {
+          "id": "2926576d0e",
+          "label": "Rnds 18-19",
+          "text": "35 SC",
+          "stitchCount": 35,
+          "repeat": 2
+        },
+        {
+          "id": "f517e75892",
+          "label": "Rnd 20",
+          "text": "(6SC, INC) x 5",
+          "stitchCount": 40
+        },
+        {
+          "id": "bc5bbb2dc0",
+          "label": "Rnd 21",
+          "text": "(7SC, INC) x 5",
+          "stitchCount": 45
+        },
+        {
+          "id": "16515f41d1",
+          "label": "Rnd 22",
+          "text": "(8SC, INC) x 5",
+          "stitchCount": 50
+        },
+        {
+          "id": "78c0440aa6",
+          "text": "Enden vernähen"
+        }
+      ]
+    },
+    {
+      "id": "2f233002c7",
+      "title": "Hände (2×, Rosa, Weiß, Rot)",
+      "steps": [
+        {
+          "id": "27b9b4b1c6",
+          "label": "Rnd 1",
+          "text": "5 SC in magic ring",
+          "stitchCount": 5
+        },
+        {
+          "id": "1a76da27e1",
+          "label": "Rnd 2",
+          "text": "5 INC",
+          "stitchCount": 10
+        },
+        {
+          "id": "95da9a89b1",
+          "label": "Rnds 3-5",
+          "text": "10 SC",
+          "stitchCount": 10,
+          "repeat": 3
+        },
+        {
+          "id": "62841b6037",
+          "text": "Farbwechsel zu Rot"
+        },
+        {
+          "id": "e076964361",
+          "label": "Rnds 6-7",
+          "text": "10 SC",
+          "stitchCount": 10,
+          "repeat": 2
+        },
+        {
+          "id": "968f569084",
+          "text": "Farbwechsel zu Weiß"
+        },
+        {
+          "id": "25d018979c",
+          "label": "Rnds 8-9",
+          "text": "10 SC",
+          "stitchCount": 10,
+          "repeat": 2
+        },
+        {
+          "id": "2151413508",
+          "text": "Farbwechsel zu Rot"
+        },
+        {
+          "id": "f27fd242ae",
+          "label": "Rnds 10-11",
+          "text": "10 SC",
+          "stitchCount": 10,
+          "repeat": 2
+        },
+        {
+          "id": "fe06c716e4",
+          "text": "Farbwechsel zu Weiß"
+        },
+        {
+          "id": "93c059203b",
+          "label": "Rnds 12-13",
+          "text": "10 SC",
+          "stitchCount": 10,
+          "repeat": 2
+        },
+        {
+          "id": "063d544a81",
+          "text": "Farbwechsel zu Rot"
+        },
+        {
+          "id": "84b122e208",
+          "label": "Rnd 14",
+          "text": "10 SC",
+          "stitchCount": 10
+        },
+        {
+          "id": "69d19aeba2",
+          "text": "Leicht ausstopfen"
+        },
+        {
+          "id": "4131f7b8b6",
+          "label": "Rnd 15",
+          "text": "10 SC",
+          "stitchCount": 10
+        },
+        {
+          "id": "90156d9ee5",
+          "text": "Fertig ausstopfen und Faden lang lassen zum Annähen"
+        }
+      ]
+    },
+    {
+      "id": "0c62a5c778",
+      "title": "Herzen (1× Weiß, 2× Dunkelrosa)",
+      "steps": [
+        {
+          "id": "0274c2fda7",
+          "label": "Rnd 1",
+          "text": "2 DC, 2 HDC, 1 CH, 1 DC, 1 CH, 2 HDC, 2 DC in magic ring",
+          "stitchCount": 11
+        },
+        {
+          "id": "f65b94c356",
+          "text": "Faden lang lassen zum Annähen"
+        }
+      ]
+    },
+    {
+      "id": "5f7eccf62c",
+      "title": "Großes Herz (Dunkelrosa)",
+      "steps": [
+        {
+          "id": "2c1e31cdc6",
+          "label": "Rnd 1",
+          "text": "4 SC in magic ring",
+          "stitchCount": 4
+        },
+        {
+          "id": "b4edfc85c7",
+          "label": "Rnd 2",
+          "text": "4 INC",
+          "stitchCount": 8,
+          "note": "Die oberen Spitzen des Häkelherzens"
+        },
+        {
+          "id": "c4c4e22c5a",
+          "label": "Rnd 3",
+          "text": "7 SC, INC, dann an der Spitze des anderen Herzens ansetzen, 7 SC, INC",
+          "stitchCount": 18
+        },
+        {
+          "id": "f6e1267ac1",
+          "label": "Rnd 4",
+          "text": "18 SC",
+          "stitchCount": 18
+        },
+        {
+          "id": "fd5baa0d2a",
+          "label": "Rnd 5",
+          "text": "(SC, DEC) x 6",
+          "stitchCount": 12
+        },
+        {
+          "id": "f66668ad99",
+          "text": "Leicht ausstopfen"
+        },
+        {
+          "id": "963accf567",
+          "label": "Rnd 6",
+          "text": "(DEC) x 6",
+          "stitchCount": 6
+        },
+        {
+          "id": "d7b3f1a553",
+          "text": "Fertig ausstopfen und Faden lang lassen zum Annähen"
+        }
+      ]
+    },
+    {
+      "id": "08acfef017",
+      "title": "Schnurrbart (Weiß)",
+      "steps": [
+        {
+          "id": "05a452b442",
+          "text": "27 Fäden à 12cm Länge abschneiden"
+        },
+        {
+          "id": "641b26b229",
+          "text": "Die Fäden in 9 Gruppen teilen (je 3 Fäden pro Schnurrbart)"
+        }
+      ]
+    },
+    {
+      "id": "c0399d8585",
+      "title": "Zusammennähen",
+      "steps": [
+        {
+          "id": "cc01415ab5",
+          "text": "Foto als Orientierungshilfe verwenden"
+        }
+      ]
+    }
+  ],
+  "materials": {
+    "yarn": "Grau, Rosa, Beige, Rot, Weiß, Dunkelrosa"
+  }
+}
