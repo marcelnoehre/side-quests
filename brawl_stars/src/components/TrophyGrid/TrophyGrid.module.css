@@ -7,6 +7,7 @@
   border-radius: 14px;
   box-shadow: 0 4px 0 var(--panel-edge);
   scrollbar-color: var(--line-strong) var(--panel);
+  container-type: inline-size;
 }
 
 .grid {
@@ -230,18 +231,35 @@
   pointer-events: none;
 }
 
-/* Separator between brawlers below the current goal and those that reached it */
+/* Separators: between brawlers below the current goal and those that reached it, and at
+   each prestige level. A row that is both keeps the goal colour. */
+
+.divider {
+  --divider-c: var(--accent);
+}
+
+.divider.prestige {
+  --divider-c: var(--prestige);
+}
 
 .grid .divider td {
   padding: 5px 0 4px;
-  background: linear-gradient(var(--accent), var(--accent)) left 50% / 100% 3px
-    no-repeat;
+  background: linear-gradient(var(--divider-c), var(--divider-c)) left 50% /
+    100% 3px no-repeat;
 }
 
-.dividerLabel {
+/* Stays in view while scrolling sideways; wraps when it is wider than the visible grid */
+.dividerLabels {
   position: sticky;
   left: 8px;
   z-index: 1;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  max-width: calc(100cqi - 16px);
+}
+
+.dividerLabel {
   display: inline-block;
   padding: 1px 10px 2px;
   border: 2px solid var(--outline);
@@ -252,6 +270,10 @@
   font-size: 13px;
   letter-spacing: 0.03em;
   white-space: nowrap;
+}
+
+.prestigeLabel {
+  background: var(--prestige);
 }
 
 /* Locked brawlers */

@@ -6,3 +6,12 @@ export const STEP = 100;
 
 /** The grid never shows fewer columns than this. */
 export const MIN_COLUMNS = 10;
+
+/** Trophy counts where a new prestige level starts; the grid draws a separator at each. */
+export const PRESTIGE_THRESHOLDS = [1000, 2000, 3000];
+
+/**
+ * The even push (goal, to-go average, trophies to go) only counts brawlers with at least
+ * this many trophies, so freshly unlocked brawlers don't pull the goal down.
+ */
+export const PUSH_FLOOR = 1000;

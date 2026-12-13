@@ -1,6 +1,6 @@
 import { Fragment, memo, useEffect, useMemo, useRef } from "react";
 import type { CSSProperties } from "react";
-import { STEP } from "../../config.ts";
+import { PRESTIGE_THRESHOLDS, STEP } from "../../config.ts";
 import {
   fillFraction,
   stepGoal,
@@ -8,11 +8,13 @@ import {
   stepStart,
 } from "../../lib/buckets.ts";
 import { stepColor, stepInk } from "../../lib/colors.ts";
-import { goalBoundary, pushGoal } from "../../lib/stats.ts";
+import { pushGoal, thresholdBoundary } from "../../lib/stats.ts";
 import type { Brawler, BrawlerMeta } from "../../types.ts";
 import styles from "./TrophyGrid.module.css";
 
 type Column = { step: number; color: string; ink: string };
+
+type Prestige = { level: number; trophies: number };
 
 type Props = {
   /** Owned brawlers, already sorted. */
@@ -54,9 +56,20 @@ export function TrophyGrid({
     [brawlers],
   );
   const boundary = useMemo(
-    () => goalBoundary(brawlers, goal),
+    () => thresholdBoundary(brawlers, goal),
     [brawlers, goal],
   );
+  // Row index -> prestige levels whose separator goes right before that row. Two levels
+  // share a row when no brawler sits between them.
+  const prestigeRows = useMemo(() => {
+    const rows = new Map<number, Prestige[]>();
+    PRESTIGE_THRESHOLDS.forEach((trophies, i) => {
+      const at = thresholdBoundary(brawlers, trophies);
+      if (at === undefined) return;
+      rows.set(at, [...(rows.get(at) ?? []), { level: i + 1, trophies }]);
+    });
+    return rows;
+  }, [brawlers]);
   const medianAt = percent(positionInStep(median));
 
   // When the grid is wider than the screen, start at the first step that is still in
@@ -116,25 +129,47 @@ export function TrophyGrid({
           </tr>
         </thead>
         <tbody>
-          {brawlers.map((brawler, index) => (
-            <Fragment key={brawler.id}>
-              {index === boundary && (
-                <tr className={styles.divider}>
-                  <td colSpan={columns + 1}>
-                    <span className={styles.dividerLabel}>
-                      Goal {goal} · {remaining} to go · avg {remainingAverage} ·{" "}
-                      {missingTrophies} missing
-                    </span>
-                  </td>
-                </tr>
-              )}
-              <BrawlerRow
-                brawler={brawler}
-                cols={cols}
-                medianStep={medianStep}
-              />
-            </Fragment>
-          ))}
+          {brawlers.map((brawler, index) => {
+            const isGoal = index === boundary;
+            const prestige = prestigeRows.get(index);
+            return (
+              <Fragment key={brawler.id}>
+                {(isGoal || prestige) && (
+                  <tr
+                    className={
+                      isGoal
+                        ? styles.divider
+                        : `${styles.divider} ${styles.prestige}`
+                    }
+                  >
+                    <td colSpan={columns + 1}>
+                      <span className={styles.dividerLabels}>
+                        {prestige?.map(({ level, trophies }) => (
+                          <span
+                            key={level}
+                            className={`${styles.dividerLabel} ${styles.prestigeLabel}`}
+                          >
+                            Prestige {level} · {trophies}
+                          </span>
+                        ))}
+                        {isGoal && (
+                          <span className={styles.dividerLabel}>
+                            Goal {goal} · {remaining} to go · avg{" "}
+                            {remainingAverage} · {missingTrophies} missing
+                          </span>
+                        )}
+                      </span>
+                    </td>
+                  </tr>
+                )}
+                <BrawlerRow
+                  brawler={brawler}
+                  cols={cols}
+                  medianStep={medianStep}
+                />
+              </Fragment>
+            );
+          })}
           {locked.map((brawler) => (
             <LockedRow
               key={brawler.id}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  goalBoundary,
   pushGoal,
+  thresholdBoundary,
   averageTrophies,
   lowest,
   medianTrophies,
@@ -95,36 +95,60 @@ describe("pushGoal", () => {
     });
   });
 
-  it("starts at the first step and handles an empty list", () => {
-    expect(pushGoal(list)).toEqual({
+  it("ignores brawlers below the floor (1000 by default)", () => {
+    const push = [{ trophies: 0 }, { trophies: 999 }, { trophies: 1101 }];
+    expect(pushGoal([...push, { trophies: 1250 }])).toEqual({
+      goal: 1200,
+      remaining: 1,
+      remainingAverage: 1101,
+      missingTrophies: 99,
+    });
+    expect(pushGoal([{ trophies: 0 }, { trophies: 1000 }]).goal).toBe(1100);
+  });
+
+  it("starts at the first step with a floor of 0", () => {
+    expect(pushGoal(list, 0)).toEqual({
       goal: 100,
       remaining: 1,
       remainingAverage: 0,
       missingTrophies: 100,
     });
-    expect(pushGoal([])).toEqual({
+  });
+
+  it("is all zero when no brawler reaches the floor", () => {
+    const none = {
       goal: 0,
       remaining: 0,
       remainingAverage: 0,
       missingTrophies: 0,
-    });
+    };
+    expect(pushGoal(list)).toEqual(none);
+    expect(pushGoal([])).toEqual(none);
   });
 });
 
-describe("goalBoundary", () => {
+describe("thresholdBoundary", () => {
   const t = (...values: number[]) => values.map((trophies) => ({ trophies }));
 
   it("finds the switch in ascending and descending order", () => {
-    expect(goalBoundary(t(1101, 1150, 1200, 1300), 1200)).toBe(2);
-    expect(goalBoundary(t(1300, 1200, 1150, 1101), 1200)).toBe(2);
+    expect(thresholdBoundary(t(1101, 1150, 1200, 1300), 1200)).toBe(2);
+    expect(thresholdBoundary(t(1300, 1200, 1150, 1101), 1200)).toBe(2);
+  });
+
+  it("works for prestige thresholds, also when two share a row", () => {
+    const sorted = t(0, 999, 1000, 1999, 2000);
+    expect(thresholdBoundary(sorted, 1000)).toBe(2);
+    expect(thresholdBoundary(sorted, 2000)).toBe(4);
+    expect(thresholdBoundary(t(500, 2500), 1000)).toBe(1);
+    expect(thresholdBoundary(t(500, 2500), 2000)).toBe(1);
   });
 
   it("is undefined when the groups are interleaved", () => {
-    expect(goalBoundary(t(1101, 1300, 1150, 1200), 1200)).toBeUndefined();
+    expect(thresholdBoundary(t(1101, 1300, 1150, 1200), 1200)).toBeUndefined();
   });
 
   it("is undefined when everyone is on the same side", () => {
-    expect(goalBoundary(t(1101, 1150), 1200)).toBeUndefined();
-    expect(goalBoundary([], 1200)).toBeUndefined();
+    expect(thresholdBoundary(t(1101, 1150), 1200)).toBeUndefined();
+    expect(thresholdBoundary([], 1200)).toBeUndefined();
   });
 });

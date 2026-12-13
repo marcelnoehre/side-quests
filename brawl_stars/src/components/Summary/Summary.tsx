@@ -1,3 +1,4 @@
+import { PUSH_FLOOR } from "../../config.ts";
 import { stepEnd, stepStart } from "../../lib/buckets.ts";
 import { stepColor } from "../../lib/colors.ts";
 import {
@@ -54,20 +55,28 @@ export function Summary({ data, columns, now }: Props) {
             <dt>Brawler Average</dt>
             <dd>{averageTrophies(brawlers)}</dd>
           </div>
-          <div>
-            <dt>Below {goal}</dt>
-            <dd>{remaining}</dd>
-          </div>
-          <div
-            title={`Average trophies of the ${remaining} brawlers below ${goal}`}
-          >
-            <dt>To-go Average</dt>
-            <dd>{remainingAverage}</dd>
-          </div>
-          <div title={`Trophies needed to get every brawler to ${goal}`}>
-            <dt>Trophies To-go</dt>
-            <dd>{missingTrophies}</dd>
-          </div>
+          {goal > 0 && (
+            <>
+              <div
+                title={`Brawlers with ${PUSH_FLOOR} to ${goal - 1} trophies`}
+              >
+                <dt>Below {goal}</dt>
+                <dd>{remaining}</dd>
+              </div>
+              <div
+                title={`Average trophies of the ${remaining} brawlers with ${PUSH_FLOOR} to ${goal - 1} trophies`}
+              >
+                <dt>To-go Average</dt>
+                <dd>{remainingAverage}</dd>
+              </div>
+              <div
+                title={`Trophies needed to get every brawler with ${PUSH_FLOOR}+ to ${goal}`}
+              >
+                <dt>Trophies To-go</dt>
+                <dd>{missingTrophies}</dd>
+              </div>
+            </>
+          )}
           <div>
             <dt>At {threshold}+</dt>
             <dd>{Math.round(share * 100)}%</dd>

@@ -1,3 +1,4 @@
+import { PUSH_FLOOR } from "../config.ts";
 import { stepGoal, stepIndex, stepStart } from "./buckets.ts";
 
 type HasTrophies = { trophies: number };
@@ -56,22 +57,27 @@ export function shareAtMedianStep(brawlers: readonly HasTrophies[]): {
 
 /**
  * The current goal of the even push: the next step for the lowest brawler, e.g. 1200 when
- * the lowest brawler is at 1101. `remaining` is how many brawlers are still below it,
- * `remainingAverage` their average trophies (the "to-go average") and `missingTrophies`
- * how many trophies they need in total to all reach the goal.
+ * the lowest brawler is at 1101. Only brawlers with at least `floor` trophies take part.
+ * `remaining` is how many of them are still below the goal, `remainingAverage` their
+ * average trophies (the "to-go average") and `missingTrophies` how many trophies they need
+ * in total to all reach the goal. All zero when no brawler reaches the floor.
  */
-export function pushGoal(brawlers: readonly HasTrophies[]): {
+export function pushGoal(
+  brawlers: readonly HasTrophies[],
+  floor: number = PUSH_FLOOR,
+): {
   goal: number;
   remaining: number;
   remainingAverage: number;
   missingTrophies: number;
 } {
-  const low = lowest(brawlers);
+  const pushing = brawlers.filter((b) => b.trophies >= floor);
+  const low = lowest(pushing);
   if (!low) {
     return { goal: 0, remaining: 0, remainingAverage: 0, missingTrophies: 0 };
   }
   const goal = stepGoal(stepIndex(low.trophies));
-  const below = brawlers.filter((b) => b.trophies < goal);
+  const below = pushing.filter((b) => b.trophies < goal);
   return {
     goal,
     remaining: below.length,
@@ -81,18 +87,19 @@ export function pushGoal(brawlers: readonly HasTrophies[]): {
 }
 
 /**
- * Index of the row before which a goal separator belongs: the single place in an ordered
- * list where brawlers switch between below the goal and at or above it. Undefined when the
- * two groups are interleaved (e.g. sorted by name) or one of them is empty.
+ * Index of the row before which a separator at `threshold` trophies belongs (the push goal
+ * or a prestige level): the single place in an ordered list where brawlers switch between
+ * below the threshold and at or above it. Undefined when the two groups are interleaved
+ * (e.g. sorted by name) or one of them is empty.
  */
-export function goalBoundary(
+export function thresholdBoundary(
   brawlers: readonly HasTrophies[],
-  goal: number,
+  threshold: number,
 ): number | undefined {
   let boundary: number | undefined;
   for (let i = 1; i < brawlers.length; i++) {
-    const before = brawlers[i - 1].trophies >= goal;
-    const after = brawlers[i].trophies >= goal;
+    const before = brawlers[i - 1].trophies >= threshold;
+    const after = brawlers[i].trophies >= threshold;
     if (before !== after) {
       if (boundary !== undefined) return undefined;
       boundary = i;
