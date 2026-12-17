@@ -20,6 +20,13 @@
   border-spacing: 0;
 }
 
+/* Overlay scrollbars take no space and would cover the last column and row, so the
+   table keeps a transparent strip along those edges for them to float over. */
+.overlayScrollbars .grid {
+  border-right: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+}
+
 .caption {
   position: absolute;
   width: 1px;

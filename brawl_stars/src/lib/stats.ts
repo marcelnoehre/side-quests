@@ -1,5 +1,5 @@
-import { PUSH_FLOOR } from "../config.ts";
-import { stepGoal, stepIndex, stepStart } from "./buckets.ts";
+import { PRESTIGE_THRESHOLDS, PUSH_FLOOR } from "../config.ts";
+import { stepGoal, stepIndex } from "./buckets.ts";
 
 type HasTrophies = { trophies: number };
 
@@ -42,39 +42,35 @@ export function stepCounts(
 }
 
 /**
- * Share of brawlers that have reached the median step, e.g. { threshold: 500, share: 0.62 }
- * for "62% at 500+".
- */
-export function shareAtMedianStep(brawlers: readonly HasTrophies[]): {
-  threshold: number;
-  share: number;
-} {
-  const threshold = stepStart(stepIndex(medianTrophies(brawlers)));
-  if (brawlers.length === 0) return { threshold, share: 0 };
-  const reached = brawlers.filter((b) => b.trophies >= threshold).length;
-  return { threshold, share: reached / brawlers.length };
-}
-
-/**
  * The current goal of the even push: the next step for the lowest brawler, e.g. 1200 when
  * the lowest brawler is at 1101. Only brawlers with at least `floor` trophies take part.
  * `remaining` is how many of them are still below the goal, `remainingAverage` their
  * average trophies (the "to-go average") and `missingTrophies` how many trophies they need
- * in total to all reach the goal. All zero when no brawler reaches the floor.
+ * in total to all reach the goal, `share` the fraction of them already at or above it (e.g.
+ * 0.94 for "94% at 1200+"). All zero when no brawler reaches the floor.
  */
-export function pushGoal(
-  brawlers: readonly HasTrophies[],
-  floor: number = PUSH_FLOOR,
-): {
+export type PushGoal = {
   goal: number;
   remaining: number;
   remainingAverage: number;
   missingTrophies: number;
-} {
+  share: number;
+};
+
+export function pushGoal(
+  brawlers: readonly HasTrophies[],
+  floor: number = PUSH_FLOOR,
+): PushGoal {
   const pushing = brawlers.filter((b) => b.trophies >= floor);
   const low = lowest(pushing);
   if (!low) {
-    return { goal: 0, remaining: 0, remainingAverage: 0, missingTrophies: 0 };
+    return {
+      goal: 0,
+      remaining: 0,
+      remainingAverage: 0,
+      missingTrophies: 0,
+      share: 0,
+    };
   }
   const goal = stepGoal(stepIndex(low.trophies));
   const below = pushing.filter((b) => b.trophies < goal);
@@ -83,6 +79,7 @@ export function pushGoal(
     remaining: below.length,
     remainingAverage: averageTrophies(below),
     missingTrophies: below.reduce((sum, b) => sum + goal - b.trophies, 0),
+    share: (pushing.length - below.length) / pushing.length,
   };
 }
 
@@ -106,4 +103,40 @@ export function thresholdBoundary(
     }
   }
   return boundary;
+}
+
+/** A separator line before a row: the push goal, one or more prestige levels, or both. */
+export type Divider = {
+  goal: boolean;
+  prestige: Array<{ level: number; trophies: number }>;
+};
+
+/**
+ * The separator lines of an ordered list, keyed by the index of the row they go before:
+ * the push goal (skipped when 0) and each prestige level, where level n starts at
+ * `thresholds[n - 1]`. A line is left out when the order mixes the brawlers on either
+ * side of it (see `thresholdBoundary`). Lines share a row when no brawler sits between.
+ */
+export function dividerRows(
+  brawlers: readonly HasTrophies[],
+  goal: number,
+  thresholds: readonly number[] = PRESTIGE_THRESHOLDS,
+): Map<number, Divider> {
+  const rows = new Map<number, Divider>();
+  const at = (index: number) => {
+    let divider = rows.get(index);
+    if (!divider) {
+      divider = { goal: false, prestige: [] };
+      rows.set(index, divider);
+    }
+    return divider;
+  };
+  thresholds.forEach((trophies, i) => {
+    const index = thresholdBoundary(brawlers, trophies);
+    if (index !== undefined)
+      at(index).prestige.push({ level: i + 1, trophies });
+  });
+  const goalIndex = goal > 0 ? thresholdBoundary(brawlers, goal) : undefined;
+  if (goalIndex !== undefined) at(goalIndex).goal = true;
+  return rows;
 }

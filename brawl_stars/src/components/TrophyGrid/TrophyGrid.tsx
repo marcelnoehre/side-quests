@@ -1,6 +1,14 @@
-import { Fragment, memo, useEffect, useMemo, useRef } from "react";
+import {
+  forwardRef,
+  Fragment,
+  memo,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+} from "react";
 import type { CSSProperties } from "react";
-import { PRESTIGE_THRESHOLDS, STEP } from "../../config.ts";
+import { STEP } from "../../config.ts";
 import {
   fillFraction,
   stepGoal,
@@ -8,23 +16,35 @@ import {
   stepStart,
 } from "../../lib/buckets.ts";
 import { stepColor, stepInk } from "../../lib/colors.ts";
-import { pushGoal, thresholdBoundary } from "../../lib/stats.ts";
+import type { Divider, PushGoal } from "../../lib/stats.ts";
 import type { Brawler, BrawlerMeta } from "../../types.ts";
 import styles from "./TrophyGrid.module.css";
 
 type Column = { step: number; color: string; ink: string };
 
-type Prestige = { level: number; trophies: number };
-
 type Props = {
   /** Owned brawlers, already sorted. */
   brawlers: readonly Brawler[];
-  /** Locked brawlers to list at the bottom; empty to hide them. */
+  /** Locked brawlers to list at the top; empty to hide them. */
   locked: readonly BrawlerMeta[];
   columns: number;
   /** Median trophies across all brawlers; drawn as a guide line. */
   median: number;
+  /** The even push, for the goal line's label. */
+  push: PushGoal;
+  /** Separator lines, keyed by the index in `brawlers` of the row they go before. */
+  dividers: ReadonlyMap<number, Divider>;
   caption: string;
+};
+
+export type JumpTarget = "goal" | "prestige";
+
+export type TrophyGridHandle = {
+  /**
+   * Scroll the goal line, or the next prestige line below the current position, to the
+   * middle of the grid. After the last prestige line it starts again at the first.
+   */
+  jumpTo(target: JumpTarget): void;
 };
 
 const vars = (values: Record<string, string | number>) =>
@@ -34,155 +54,210 @@ const percent = (fraction: number) => `${(fraction * 100).toFixed(1)}%`;
 
 const positionInStep = (trophies: number) => (trophies % STEP) / STEP;
 
-export function TrophyGrid({
-  brawlers,
-  locked,
-  columns,
-  median,
-  caption,
-}: Props) {
-  const cols = useMemo<Column[]>(
-    () =>
-      Array.from({ length: columns }, (_, step) => ({
-        step,
-        color: stepColor(step, columns),
-        ink: stepInk(step, columns),
-      })),
-    [columns],
-  );
-  const medianStep = stepIndex(median);
-  const { goal, remaining, remainingAverage, missingTrophies } = useMemo(
-    () => pushGoal(brawlers),
-    [brawlers],
-  );
-  const boundary = useMemo(
-    () => thresholdBoundary(brawlers, goal),
-    [brawlers, goal],
-  );
-  // Row index -> prestige levels whose separator goes right before that row. Two levels
-  // share a row when no brawler sits between them.
-  const prestigeRows = useMemo(() => {
-    const rows = new Map<number, Prestige[]>();
-    PRESTIGE_THRESHOLDS.forEach((trophies, i) => {
-      const at = thresholdBoundary(brawlers, trophies);
-      if (at === undefined) return;
-      rows.set(at, [...(rows.get(at) ?? []), { level: i + 1, trophies }]);
-    });
-    return rows;
-  }, [brawlers]);
-  const medianAt = percent(positionInStep(median));
+let overlayScrollbars: boolean | undefined;
 
-  // When the grid is wider than the screen, start at the first step that is still in
-  // play instead of at columns every brawler has long completed.
-  const scroller = useRef<HTMLDivElement>(null);
-  const firstOpenStep = brawlers.reduce(
-    (min, b) => Math.min(min, stepIndex(b.trophies)),
-    Infinity,
-  );
-  useEffect(() => {
-    const el = scroller.current;
-    if (!el || !Number.isFinite(firstOpenStep) || firstOpenStep < 2) return;
-    const headers = el.querySelectorAll<HTMLElement>("thead th");
-    const target = headers[firstOpenStep]; // one completed step stays visible
-    if (target) el.scrollLeft = target.offsetLeft - headers[0].offsetWidth;
-  }, [firstOpenStep]);
-
-  return (
-    <div
-      ref={scroller}
-      className={styles.scroller}
-      tabIndex={0}
-      role="region"
-      aria-label="Trophy grid"
-    >
-      <table
-        className={styles.grid}
-        style={vars({ "--columns": columns, "--median-at": medianAt })}
-      >
-        <caption className={styles.caption}>{caption}</caption>
-        <colgroup>
-          <col className={styles.headCol} />
-          {cols.map((col) => (
-            <col key={col.step} />
-          ))}
-        </colgroup>
-        <thead>
-          <tr>
-            <th className={styles.corner} scope="col">
-              <span className={styles.caption}>Brawler</span>
-            </th>
-            {cols.map((col) => (
-              <th
-                key={col.step}
-                scope="col"
-                className={col.step === medianStep ? styles.median : undefined}
-                aria-label={`${stepStart(col.step)} to ${stepGoal(col.step)} trophies`}
-              >
-                <span
-                  className={styles.step}
-                  style={vars({ "--c": col.color, color: col.ink })}
-                >
-                  {stepGoal(col.step)}
-                </span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {brawlers.map((brawler, index) => {
-            const isGoal = index === boundary;
-            const prestige = prestigeRows.get(index);
-            return (
-              <Fragment key={brawler.id}>
-                {(isGoal || prestige) && (
-                  <tr
-                    className={
-                      isGoal
-                        ? styles.divider
-                        : `${styles.divider} ${styles.prestige}`
-                    }
-                  >
-                    <td colSpan={columns + 1}>
-                      <span className={styles.dividerLabels}>
-                        {prestige?.map(({ level, trophies }) => (
-                          <span
-                            key={level}
-                            className={`${styles.dividerLabel} ${styles.prestigeLabel}`}
-                          >
-                            Prestige {level} · {trophies}
-                          </span>
-                        ))}
-                        {isGoal && (
-                          <span className={styles.dividerLabel}>
-                            Goal {goal} · {remaining} to go · avg{" "}
-                            {remainingAverage} · {missingTrophies} missing
-                          </span>
-                        )}
-                      </span>
-                    </td>
-                  </tr>
-                )}
-                <BrawlerRow
-                  brawler={brawler}
-                  cols={cols}
-                  medianStep={medianStep}
-                />
-              </Fragment>
-            );
-          })}
-          {locked.map((brawler) => (
-            <LockedRow
-              key={brawler.id}
-              brawler={brawler}
-              cols={cols}
-              medianStep={medianStep}
-            />
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+/**
+ * True when scrollbars float over the content instead of taking space (Firefox on Linux,
+ * macOS). Measured once with an off-screen probe.
+ */
+function hasOverlayScrollbars(): boolean {
+  if (overlayScrollbars === undefined) {
+    const probe = document.createElement("div");
+    probe.style.cssText =
+      "position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll";
+    document.body.append(probe);
+    overlayScrollbars = probe.offsetWidth === probe.clientWidth;
+    probe.remove();
+  }
+  return overlayScrollbars;
 }
+
+export const TrophyGrid = forwardRef<TrophyGridHandle, Props>(
+  function TrophyGrid(
+    { brawlers, locked, columns, median, push, dividers, caption },
+    ref,
+  ) {
+    const cols = useMemo<Column[]>(
+      () =>
+        Array.from({ length: columns }, (_, step) => ({
+          step,
+          color: stepColor(step, columns),
+          ink: stepInk(step, columns),
+        })),
+      [columns],
+    );
+    const medianStep = stepIndex(median);
+    const { goal, remaining, remainingAverage, missingTrophies } = push;
+    const medianAt = percent(positionInStep(median));
+
+    // When the grid is wider than the screen, start at the first step that is still in
+    // play instead of at columns every brawler has long completed.
+    const scroller = useRef<HTMLDivElement>(null);
+    const firstOpenStep = brawlers.reduce(
+      (min, b) => Math.min(min, stepIndex(b.trophies)),
+      Infinity,
+    );
+    useEffect(() => {
+      const el = scroller.current;
+      if (!el || !Number.isFinite(firstOpenStep) || firstOpenStep < 2) return;
+      const headers = el.querySelectorAll<HTMLElement>("thead th");
+      const target = headers[firstOpenStep]; // one completed step stays visible
+      if (target) el.scrollLeft = target.offsetLeft - headers[0].offsetWidth;
+    }, [firstOpenStep]);
+
+    // Where a smooth jump is heading until it ends, so a click during the animation
+    // moves on from there instead of picking the same line again.
+    const jumpingTo = useRef<number>();
+    useImperativeHandle(
+      ref,
+      () => ({
+        jumpTo(target) {
+          const el = scroller.current;
+          if (!el) return;
+          const header = el.querySelector("thead")?.offsetHeight ?? 0;
+          const visible = el.clientHeight - header;
+          const contentTop = el.getBoundingClientRect().top + el.clientTop;
+          const maxTop = el.scrollHeight - el.clientHeight;
+          const tops = Array.from(
+            el.querySelectorAll<HTMLElement>(`tr[data-divider~="${target}"]`),
+            (row) => {
+              const rect = row.getBoundingClientRect();
+              const rowTop = rect.top - contentTop + el.scrollTop;
+              const centred = rowTop - header - (visible - rect.height) / 2;
+              return Math.round(Math.min(maxTop, Math.max(0, centred)));
+            },
+          );
+          if (tops.length === 0) return;
+          const from = jumpingTo.current ?? el.scrollTop;
+          const top = tops.find((t) => t > from + 1) ?? tops[0];
+          const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches;
+          if (smooth && Math.abs(top - el.scrollTop) > 1) {
+            jumpingTo.current = top;
+            el.addEventListener(
+              "scrollend",
+              () => {
+                jumpingTo.current = undefined;
+              },
+              { once: true },
+            );
+          }
+          el.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+        },
+      }),
+      [],
+    );
+
+    return (
+      <div
+        ref={scroller}
+        className={
+          hasOverlayScrollbars()
+            ? `${styles.scroller} ${styles.overlayScrollbars}`
+            : styles.scroller
+        }
+        tabIndex={0}
+        role="region"
+        aria-label="Trophy grid"
+      >
+        <table
+          className={styles.grid}
+          style={vars({ "--columns": columns, "--median-at": medianAt })}
+        >
+          <caption className={styles.caption}>{caption}</caption>
+          <colgroup>
+            <col className={styles.headCol} />
+            {cols.map((col) => (
+              <col key={col.step} />
+            ))}
+          </colgroup>
+          <thead>
+            <tr>
+              <th className={styles.corner} scope="col">
+                <span className={styles.caption}>Brawler</span>
+              </th>
+              {cols.map((col) => (
+                <th
+                  key={col.step}
+                  scope="col"
+                  className={
+                    col.step === medianStep ? styles.median : undefined
+                  }
+                  aria-label={`${stepStart(col.step)} to ${stepGoal(col.step)} trophies`}
+                >
+                  <span
+                    className={styles.step}
+                    style={vars({ "--c": col.color, color: col.ink })}
+                  >
+                    {stepGoal(col.step)}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {locked.map((brawler) => (
+              <LockedRow
+                key={brawler.id}
+                brawler={brawler}
+                cols={cols}
+                medianStep={medianStep}
+              />
+            ))}
+            {brawlers.map((brawler, index) => {
+              const divider = dividers.get(index);
+              const isGoal = divider?.goal ?? false;
+              const prestige = divider?.prestige ?? [];
+              return (
+                <Fragment key={brawler.id}>
+                  {divider && (
+                    <tr
+                      className={
+                        isGoal
+                          ? styles.divider
+                          : `${styles.divider} ${styles.prestige}`
+                      }
+                      data-divider={[
+                        isGoal && "goal",
+                        prestige.length > 0 && "prestige",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                    >
+                      <td colSpan={columns + 1}>
+                        <span className={styles.dividerLabels}>
+                          {prestige.map(({ level, trophies }) => (
+                            <span
+                              key={level}
+                              className={`${styles.dividerLabel} ${styles.prestigeLabel}`}
+                            >
+                              Prestige {level} · {trophies}
+                            </span>
+                          ))}
+                          {isGoal && (
+                            <span className={styles.dividerLabel}>
+                              Goal {goal} · {remaining} to go · avg{" "}
+                              {remainingAverage} · {missingTrophies} missing
+                            </span>
+                          )}
+                        </span>
+                      </td>
+                    </tr>
+                  )}
+                  <BrawlerRow
+                    brawler={brawler}
+                    cols={cols}
+                    medianStep={medianStep}
+                  />
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    );
+  },
+);
 
 type RowProps = {
   brawler: Brawler;

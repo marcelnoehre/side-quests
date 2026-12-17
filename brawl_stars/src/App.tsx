@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./App.module.css";
 import { Summary } from "./components/Summary/Summary.tsx";
 import { TrophyGrid } from "./components/TrophyGrid/TrophyGrid.tsx";
+import type { TrophyGridHandle } from "./components/TrophyGrid/TrophyGrid.tsx";
 import { columnCount } from "./lib/buckets.ts";
 import { DEFAULT_SORT, SORT_MODES, sortBrawlers } from "./lib/sort.ts";
 import type { SortMode } from "./lib/sort.ts";
-import { medianTrophies } from "./lib/stats.ts";
+import { dividerRows, medianTrophies, pushGoal } from "./lib/stats.ts";
 import type { PlayerData } from "./types.ts";
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/player.json`;
@@ -35,6 +36,7 @@ export default function App() {
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [sortMode, setSortMode] = useState<SortMode>(DEFAULT_SORT);
   const [showLocked, setShowLocked] = useState(false);
+  const grid = useRef<TrophyGridHandle>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -55,10 +57,18 @@ export default function App() {
   const data = state.status === "ready" ? state.data : undefined;
   const derived = useMemo(() => {
     if (!data) return undefined;
+    const sorted = sortBrawlers(data.brawlers, sortMode);
+    const push = pushGoal(data.brawlers);
+    const dividers = dividerRows(sorted, push.goal);
+    const lines = [...dividers.values()];
     return {
-      sorted: sortBrawlers(data.brawlers, sortMode),
+      sorted,
       columns: columnCount(data.brawlers),
       median: medianTrophies(data.brawlers),
+      push,
+      dividers,
+      hasGoalLine: lines.some((line) => line.goal),
+      hasPrestigeLines: lines.some((line) => line.prestige.length > 0),
     };
   }, [data, sortMode]);
 
@@ -99,6 +109,30 @@ export default function App() {
           <span>▏ highest reached</span>
         </p>
         <div className={styles.options}>
+          {(derived.hasGoalLine || derived.hasPrestigeLines) && (
+            <div className={styles.jump} role="group" aria-label="Jump to">
+              Jump to
+              {derived.hasGoalLine && (
+                <button
+                  type="button"
+                  className={styles.goalButton}
+                  onClick={() => grid.current?.jumpTo("goal")}
+                >
+                  Goal {derived.push.goal}
+                </button>
+              )}
+              {derived.hasPrestigeLines && (
+                <button
+                  type="button"
+                  className={styles.prestigeButton}
+                  title="Each click jumps to the next prestige line"
+                  onClick={() => grid.current?.jumpTo("prestige")}
+                >
+                  Next prestige
+                </button>
+              )}
+            </div>
+          )}
           {locked.length > 0 && (
             <label>
               <input
@@ -126,10 +160,13 @@ export default function App() {
       </div>
 
       <TrophyGrid
+        ref={grid}
         brawlers={derived.sorted}
         locked={showLocked ? locked : []}
         columns={derived.columns}
         median={derived.median}
+        push={derived.push}
+        dividers={derived.dividers}
         caption={`Trophy progress of ${brawlers.length} brawlers in steps of 100`}
       />
     </main>

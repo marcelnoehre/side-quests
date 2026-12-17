@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  dividerRows,
   pushGoal,
   thresholdBoundary,
   averageTrophies,
   lowest,
   medianTrophies,
-  shareAtMedianStep,
   stepCounts,
 } from "./stats.ts";
 
@@ -59,16 +59,6 @@ describe("stepCounts", () => {
   });
 });
 
-describe("shareAtMedianStep", () => {
-  it("reports the share of brawlers at or above the median step", () => {
-    expect(shareAtMedianStep(list)).toEqual({ threshold: 500, share: 0.6 });
-  });
-
-  it("handles an empty list", () => {
-    expect(shareAtMedianStep([])).toEqual({ threshold: 0, share: 0 });
-  });
-});
-
 describe("pushGoal", () => {
   it("is the next step for the lowest brawler", () => {
     const push = [{ trophies: 1101 }, { trophies: 1199 }, { trophies: 1200 }];
@@ -77,6 +67,7 @@ describe("pushGoal", () => {
       remaining: 2,
       remainingAverage: 1150,
       missingTrophies: 100, // 99 + 1
+      share: 1 / 3,
     });
   });
 
@@ -92,6 +83,7 @@ describe("pushGoal", () => {
       remaining: 2,
       remainingAverage: 1225,
       missingTrophies: 150, // 100 + 50
+      share: 0,
     });
   });
 
@@ -102,6 +94,7 @@ describe("pushGoal", () => {
       remaining: 1,
       remainingAverage: 1101,
       missingTrophies: 99,
+      share: 0.5, // the brawlers below the floor don't count
     });
     expect(pushGoal([{ trophies: 0 }, { trophies: 1000 }]).goal).toBe(1100);
   });
@@ -112,6 +105,7 @@ describe("pushGoal", () => {
       remaining: 1,
       remainingAverage: 0,
       missingTrophies: 100,
+      share: 0.8,
     });
   });
 
@@ -121,6 +115,7 @@ describe("pushGoal", () => {
       remaining: 0,
       remainingAverage: 0,
       missingTrophies: 0,
+      share: 0,
     };
     expect(pushGoal(list)).toEqual(none);
     expect(pushGoal([])).toEqual(none);
@@ -150,5 +145,44 @@ describe("thresholdBoundary", () => {
   it("is undefined when everyone is on the same side", () => {
     expect(thresholdBoundary(t(1101, 1150), 1200)).toBeUndefined();
     expect(thresholdBoundary([], 1200)).toBeUndefined();
+  });
+});
+
+describe("dividerRows", () => {
+  const t = (...values: number[]) => values.map((trophies) => ({ trophies }));
+
+  it("places the goal and prestige lines before the first row past them", () => {
+    const rows = dividerRows(
+      t(404, 1150, 1200, 1300, 2001),
+      1200,
+      [1000, 2000],
+    );
+    expect(Object.fromEntries(rows)).toEqual({
+      1: { goal: false, prestige: [{ level: 1, trophies: 1000 }] },
+      2: { goal: true, prestige: [] },
+      4: { goal: false, prestige: [{ level: 2, trophies: 2000 }] },
+    });
+  });
+
+  it("puts lines with no brawler between them on one row", () => {
+    const rows = dividerRows(t(3100, 2000, 404), 1100, [1000, 2000, 3000]);
+    expect(rows.get(1)).toEqual({
+      goal: false,
+      prestige: [{ level: 3, trophies: 3000 }],
+    });
+    expect(rows.get(2)).toEqual({
+      goal: true,
+      prestige: [
+        { level: 1, trophies: 1000 },
+        { level: 2, trophies: 2000 },
+      ],
+    });
+  });
+
+  it("has no lines when the order mixes both sides, or without a goal", () => {
+    expect(dividerRows(t(1300, 404, 2001, 1150), 1200, [1000, 2000]).size).toBe(
+      0,
+    );
+    expect(dividerRows(t(404, 1300), 0, []).size).toBe(0);
   });
 });

@@ -1,12 +1,7 @@
-import { PUSH_FLOOR } from "../../config.ts";
+import { PRESTIGE_ICON_URL, PUSH_FLOOR } from "../../config.ts";
 import { stepEnd, stepStart } from "../../lib/buckets.ts";
 import { stepColor } from "../../lib/colors.ts";
-import {
-  averageTrophies,
-  pushGoal,
-  shareAtMedianStep,
-  stepCounts,
-} from "../../lib/stats.ts";
+import { averageTrophies, pushGoal, stepCounts } from "../../lib/stats.ts";
 import { formatAge, isStale } from "../../lib/time.ts";
 import type { PlayerData } from "../../types.ts";
 import styles from "./Summary.module.css";
@@ -20,9 +15,8 @@ type Props = {
 
 export function Summary({ data, columns, now }: Props) {
   const { player, brawlers, fetchedAt } = data;
-  const { threshold, share } = shareAtMedianStep(brawlers);
   const counts = stepCounts(brawlers);
-  const { goal, remaining, remainingAverage, missingTrophies } =
+  const { goal, remaining, remainingAverage, missingTrophies, share } =
     pushGoal(brawlers);
   const stale = isStale(fetchedAt, now);
 
@@ -42,6 +36,27 @@ export function Summary({ data, columns, now }: Props) {
           <h1 className={styles.name}>
             {player.name}
             <span className={styles.tag}>{player.tag}</span>
+            <span className={styles.total} title="Total trophies">
+              <span role="img" aria-label="Trophies">
+                🏆
+              </span>{" "}
+              {player.trophies.toLocaleString()}
+            </span>
+            {player.totalPrestigeLevel !== undefined && (
+              <span
+                className={styles.prestige}
+                title="Total prestige level across all brawlers"
+              >
+                <img
+                  className={styles.prestigeIcon}
+                  src={PRESTIGE_ICON_URL}
+                  alt="Prestige"
+                  width={22}
+                  height={20}
+                />{" "}
+                {player.totalPrestigeLevel}
+              </span>
+            )}
           </h1>
           <span className={stale ? styles.stale : styles.updated}>
             Updated {formatAge(fetchedAt, now)}
@@ -75,17 +90,13 @@ export function Summary({ data, columns, now }: Props) {
                 <dt>Trophies To-go</dt>
                 <dd>{missingTrophies}</dd>
               </div>
+              <div
+                title={`Share of brawlers with ${PUSH_FLOOR}+ trophies that have reached ${goal}`}
+              >
+                <dt>At {goal}+</dt>
+                <dd>{Math.round(share * 100)}%</dd>
+              </div>
             </>
-          )}
-          <div>
-            <dt>At {threshold}+</dt>
-            <dd>{Math.round(share * 100)}%</dd>
-          </div>
-          {player.totalPrestigeLevel !== undefined && (
-            <div title="Total prestige level across all brawlers">
-              <dt>Prestige</dt>
-              <dd>{player.totalPrestigeLevel}</dd>
-            </div>
           )}
           <div>
             <dt>Brawlers</dt>

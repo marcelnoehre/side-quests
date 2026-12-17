@@ -23,6 +23,10 @@
 }
 
 .name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
@@ -33,11 +37,21 @@
 }
 
 .tag {
-  margin-left: 8px;
   font-family: var(--font-body);
   font-size: 13px;
   color: var(--text-dim);
   text-shadow: none;
+}
+
+.total,
+.prestige {
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.prestigeIcon {
+  object-fit: contain;
+  vertical-align: -3px;
 }
 
 .updated {
