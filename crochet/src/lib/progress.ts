@@ -111,6 +111,26 @@ export function jumpTo(
   return touch(progress, { currentStepId: stepId }, now);
 }
 
+/**
+ * After the sections were rearranged: stay in a section that is already started,
+ * otherwise continue with the first open step of the new order.
+ */
+export function afterReorder(
+  project: Project,
+  progress: Progress,
+  now = new Date(),
+): Progress {
+  const cur = currentStep(project, progress);
+  const section = project.sections.find((s) => s.id === cur?.sectionId);
+  if (
+    !section ||
+    (section.steps.some((s) => doneCount(progress, s) > 0) &&
+      section.steps.some((s) => !isDone(progress, s)))
+  )
+    return progress;
+  return touch(progress, { currentStepId: undefined }, now);
+}
+
 /** Toggle a whole step done / not done, without moving the current step. */
 export function toggleStep(
   progress: Progress,

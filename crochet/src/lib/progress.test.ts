@@ -3,6 +3,7 @@ import { devSample } from "../data/dev-sample";
 import type { Project } from "../types";
 import {
   advance,
+  afterReorder,
   back,
   currentStep,
   emptyProgress,
@@ -23,6 +24,23 @@ function advanceTimes(n: number, from = start) {
   for (let i = 0; i < n; i++) prog = advance(p, prog, now);
   return prog;
 }
+
+describe("afterReorder", () => {
+  const swapped = { ...p, sections: [...p.sections].reverse() };
+
+  it("goes to the new first section when the current one isn't started", () => {
+    const prog = afterReorder(swapped, jumpTo(start, "st-1", now), now);
+    expect(currentStep(swapped, prog)?.id).toBe("st-6");
+  });
+
+  it("stays in a started section, then continues with the skipped one", () => {
+    let prog = afterReorder(swapped, advanceTimes(1), now);
+    expect(currentStep(swapped, prog)?.id).toBe("st-2");
+    while (currentStep(swapped, prog)?.sectionId === p.sections[0].id)
+      prog = advance(swapped, prog, now);
+    expect(currentStep(swapped, prog)?.id).toBe("st-6");
+  });
+});
 
 describe("progress", () => {
   it("flattens steps across sections in order", () => {

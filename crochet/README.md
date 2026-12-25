@@ -15,6 +15,9 @@ so they stay on that device and in that browser.
 - **← Back** (or ←) undoes the last tick.
 - Tap any step to jump there; tap its circle to tick it on or off without moving.
 - Tap a dotted abbreviation (`sc`, `inc`, …) to see what it means.
+- **Change order** lets you drag the parts (body, head, …) into the order you want to make
+  them, or move them with the arrow buttons. Your progress is kept, the order is saved per
+  project in this browser, and **Original order** brings the pattern's own order back.
 - **Keep screen on** stops the phone from locking while you crochet (where supported).
 
 ## Writing a pattern

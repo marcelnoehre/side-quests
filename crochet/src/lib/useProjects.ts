@@ -54,12 +54,15 @@ export function useProjects() {
     [setCustom],
   );
 
-  /** Remove a custom project. Its progress is removed too unless `keepProgress`. */
+  /** Remove a custom project. Its progress and working order are removed too unless `keepProgress`. */
   const deleteCustom = useCallback(
     (id: string, keepProgress = false) => {
       setCustom((list) => list.filter((p) => p.id !== id));
       remove(STORAGE_KEYS.draft(id));
-      if (!keepProgress) remove(STORAGE_KEYS.progress(id));
+      if (!keepProgress) {
+        remove(STORAGE_KEYS.progress(id));
+        remove(STORAGE_KEYS.order(id));
+      }
     },
     [setCustom],
   );

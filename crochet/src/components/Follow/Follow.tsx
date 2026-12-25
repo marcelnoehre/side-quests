@@ -5,8 +5,10 @@ import { describeAbbr, usedAbbreviations } from "../../data/abbreviations";
 import type { Abbreviation } from "../../data/abbreviations";
 import { startNewDraft } from "../../lib/draft";
 import { newProjectId } from "../../lib/ids";
+import { applyOrder, isOrder } from "../../lib/order";
 import {
   advance,
+  afterReorder,
   back,
   currentStep,
   doneCount,
@@ -30,11 +32,13 @@ import type { Project, Settings } from "../../types";
 import { ExportMenu } from "../ExportMenu";
 import { ProgressBar } from "../ProgressBar";
 import { StepSequence } from "../StepSequence";
+import { SectionOrder } from "./SectionOrder";
 import styles from "./Follow.module.css";
 
 type Props = { id: string; projects: ReturnType<typeof useProjects> };
 
 const noSettings = (): Settings => ({});
+const patternOrder = (): string[] => [];
 
 export function Follow({ id, projects }: Props) {
   const entry = projects.find(id);
@@ -65,12 +69,20 @@ function announce(step: FlatStep | undefined, progressDone: number) {
 }
 
 function FollowProject({
-  project,
+  project: pattern,
   custom,
 }: {
   project: Project;
   custom: boolean;
 }) {
+  const [order, setOrder] = useStored(
+    STORAGE_KEYS.order(pattern.id),
+    isOrder,
+    patternOrder,
+  );
+  /** The project in the user's working order; everything below uses this one. */
+  const project = useMemo(() => applyOrder(pattern, order), [pattern, order]);
+  const [arranging, setArranging] = useState(false);
   const [progress, setProgress] = useStored(
     STORAGE_KEYS.progress(project.id),
     isProgress,
@@ -109,7 +121,7 @@ function FollowProject({
   const rowRefs = useRef(new Map<string, HTMLElement>());
   const curId = cur?.id;
   useEffect(() => {
-    if (!curId) return;
+    if (!curId || arranging) return;
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -117,7 +129,12 @@ function FollowProject({
       block: "center",
       behavior: reduce ? "auto" : "smooth",
     });
-  }, [curId]);
+  }, [curId, arranging]);
+
+  const reorder = (ids: string[] | undefined) => {
+    setOrder(ids);
+    setProgress((p) => afterReorder(applyOrder(pattern, ids ?? []), p));
+  };
 
   const onDone = () => {
     setGlossary(undefined);
@@ -129,12 +146,13 @@ function FollowProject({
   };
 
   // Keyboard: Space / → done, ← back.
-  const handlers = useRef({ onDone, onBack });
+  const handlers = useRef({ onDone, onBack, arranging });
   useEffect(() => {
-    handlers.current = { onDone, onBack };
+    handlers.current = { onDone, onBack, arranging };
   });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (handlers.current.arranging) return;
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const t = e.target as HTMLElement;
       if (
@@ -220,6 +238,15 @@ function FollowProject({
               onClick={() => setShowDetails((s) => !s)}
             >
               {showDetails ? "Hide details" : "Materials & notes"}
+            </button>
+          )}
+          {project.sections.length > 1 && !arranging && (
+            <button
+              type="button"
+              className="btn btn-small"
+              onClick={() => setArranging(true)}
+            >
+              Change order
             </button>
           )}
           {wakeLockSupported() && (
@@ -333,8 +360,50 @@ function FollowProject({
         <p className={styles.muted}>This project has no steps yet.</p>
       )}
 
+      {arranging && (
+        <section
+          className={`${styles.arrange} no-print`}
+          aria-labelledby="arrange-heading"
+        >
+          <h2 id="arrange-heading">Working order</h2>
+          <p className={styles.muted}>
+            Drag the parts into the order you want to make them. Your progress
+            is kept.
+          </p>
+          <SectionOrder
+            sections={project.sections}
+            isSectionDone={(s) =>
+              s.steps.length > 0 && s.steps.every((st) => isDone(progress, st))
+            }
+            onReorder={reorder}
+          />
+          <div className={styles.arrangeActions}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => reorder(undefined)}
+              disabled={project.sections.every(
+                (s, i) => s.id === pattern.sections[i].id,
+              )}
+            >
+              Original order
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setArranging(false)}
+            >
+              Done
+            </button>
+          </div>
+        </section>
+      )}
+
       {project.sections.map((section) => (
-        <section key={section.id} className={styles.section}>
+        <section
+          key={section.id}
+          className={`${styles.section} ${arranging ? styles.collapsed : ""}`}
+        >
           {section.steps.length > 0 && (
             <h2 className={styles.sectionTitle}>{section.title}</h2>
           )}
@@ -443,7 +512,7 @@ function FollowProject({
         {finished ? "All steps done." : announce(cur, curDone)}
       </p>
 
-      {steps.length > 0 && (
+      {steps.length > 0 && !arranging && (
         <div className={`${styles.controls} no-print`}>
           {glossary && (
             <div className={styles.glossary} role="status">

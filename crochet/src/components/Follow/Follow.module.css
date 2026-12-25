@@ -151,6 +151,22 @@
   letter-spacing: 0.02em;
 }
 
+.arrange {
+  display: grid;
+  gap: 12px;
+}
+
+.arrange > p {
+  margin: 0;
+}
+
+.arrangeActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
 .section {
   margin-top: 8px;
 }

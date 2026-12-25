@@ -9,8 +9,10 @@ import {
 } from "../../lib/draft";
 import type { Draft } from "../../lib/draft";
 import { newProjectId } from "../../lib/ids";
+import { sectionsReordered } from "../../lib/order";
 import { assignIds, parseSteps } from "../../lib/parse";
 import { href, navigate } from "../../lib/route";
+import { remove } from "../../lib/storage";
 import type { useProjects } from "../../lib/useProjects";
 import { useStored } from "../../lib/useStored";
 import { DIFFICULTIES } from "../../types";
@@ -18,6 +20,7 @@ import type { Difficulty, Materials, Project, Terminology } from "../../types";
 import { ExportMenu } from "../ExportMenu";
 import { StepText } from "../StepText";
 import { StepBuilder } from "./StepBuilder";
+import { STORAGE_KEYS } from "../../config";
 import styles from "./Editor.module.css";
 
 type Props = { id?: string; projects: ReturnType<typeof useProjects> };
@@ -132,6 +135,9 @@ function EditorForm({
     let toSave = result;
     if (isNew && projects.idTaken(toSave.id))
       toSave = { ...toSave, id: newProjectId() };
+    // Sections moved in the editor win over an older working order.
+    if (base && sectionsReordered(base, toSave))
+      remove(STORAGE_KEYS.order(base.id));
     projects.saveCustom(toSave);
     setDraft(undefined);
     navigate({ name: "follow", id: toSave.id });

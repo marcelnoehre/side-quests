@@ -1,0 +1,705 @@
+{
+  "schemaVersion": 1,
+  "id": "4d7dac7f-49bb-405c-9286-5967f67f20fa",
+  "title": "Mice",
+  "terminology": "US",
+  "sections": [
+    {
+      "id": "b7804a67a7",
+      "title": "Körper (Grau)",
+      "steps": [
+        {
+          "id": "062cf2034e",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "a9cfbe402f",
+          "label": "Rnd 2",
+          "text": "6 INC",
+          "stitchCount": 12
+        },
+        {
+          "id": "30f1195455",
+          "label": "Rnd 3",
+          "text": "(INC, SC) x 6",
+          "stitchCount": 18
+        },
+        {
+          "id": "f42b6a9a57",
+          "label": "Rnd 4",
+          "text": "(INC, 2SC) x 6",
+          "stitchCount": 24
+        },
+        {
+          "id": "409912659e",
+          "label": "Rnd 5",
+          "text": "(INC, 3SC) x 6",
+          "stitchCount": 30
+        },
+        {
+          "id": "0ea89f2a92",
+          "label": "Rnd 6",
+          "text": "(INC, 4SC) x 6",
+          "stitchCount": 36
+        },
+        {
+          "id": "264bb66f24",
+          "label": "Rnd 7",
+          "text": "(INC, 5SC) x 6",
+          "stitchCount": 42
+        },
+        {
+          "id": "fda244a9fc",
+          "label": "Rnds 8-14",
+          "text": "42 SC",
+          "stitchCount": 42,
+          "repeat": 7
+        },
+        {
+          "id": "2ba80e87ba",
+          "label": "Rnd 15",
+          "text": "(DEC, 5SC) x 6",
+          "stitchCount": 36
+        },
+        {
+          "id": "86fe0456ff",
+          "label": "Rnds 16-17",
+          "text": "36 SC",
+          "stitchCount": 36,
+          "repeat": 2
+        },
+        {
+          "id": "e09b4aa74a",
+          "label": "Rnd 18",
+          "text": "(DEC, 4SC) x 6",
+          "stitchCount": 30
+        },
+        {
+          "id": "2d192dd40e",
+          "label": "Rnds 19-20",
+          "text": "30 SC",
+          "stitchCount": 30,
+          "repeat": 2
+        },
+        {
+          "id": "26256c8473",
+          "label": "Rnd 21",
+          "text": "(DEC, 3SC) x 6",
+          "stitchCount": 24
+        },
+        {
+          "id": "dabf4ca2ed",
+          "label": "Rnds 22-23",
+          "text": "24 SC",
+          "stitchCount": 24,
+          "repeat": 2
+        },
+        {
+          "id": "42a2878d8c",
+          "label": "Rnd 24",
+          "text": "(DEC, 2SC) x 6",
+          "stitchCount": 18
+        },
+        {
+          "id": "e8540a9ddb",
+          "label": "Rnd 25",
+          "text": "18 SC",
+          "stitchCount": 18
+        },
+        {
+          "id": "a20e166b89",
+          "text": "Faden auf 25cm abschneiden und mit Füllwatte ausfüllen"
+        }
+      ]
+    },
+    {
+      "id": "fb30f6b15c",
+      "title": "Kopf (Grau)",
+      "steps": [
+        {
+          "id": "69f49ad5d5",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "35cba69dc7",
+          "label": "Rnd 2",
+          "text": "6 INC",
+          "stitchCount": 12
+        },
+        {
+          "id": "4f5d0fbd35",
+          "label": "Rnd 3",
+          "text": "(INC, SC) x 6",
+          "stitchCount": 18
+        },
+        {
+          "id": "952156cc9f",
+          "label": "Rnd 4",
+          "text": "(INC, 2SC) x 6",
+          "stitchCount": 24
+        },
+        {
+          "id": "ed435312c8",
+          "label": "Rnd 5",
+          "text": "(INC, 3SC) x 6",
+          "stitchCount": 30
+        },
+        {
+          "id": "46198abe38",
+          "label": "Rnd 6",
+          "text": "(INC, 4SC) x 6",
+          "stitchCount": 36
+        },
+        {
+          "id": "8b52514a8c",
+          "label": "Rnds 7-11",
+          "text": "36 SC",
+          "stitchCount": 36,
+          "repeat": 5
+        },
+        {
+          "id": "8692b45761",
+          "label": "Rnd 12",
+          "text": "(DEC, 4SC) x 6",
+          "stitchCount": 30
+        },
+        {
+          "id": "bd6437a6b7",
+          "label": "Rnd 13",
+          "text": "(DEC, 3SC) x 6",
+          "stitchCount": 24
+        },
+        {
+          "id": "2bfabc2308",
+          "label": "Rnd 14",
+          "text": "(DEC, 2SC) x 6",
+          "stitchCount": 18
+        },
+        {
+          "id": "3ea929df92",
+          "label": "Rnd 15",
+          "text": "(DEC, SC) x 6",
+          "stitchCount": 12
+        },
+        {
+          "id": "5e92587c5f",
+          "text": "Mit Füllwatte ausstopfen"
+        },
+        {
+          "id": "d0ffd42819",
+          "label": "Rnd 16",
+          "text": "6 DEC",
+          "stitchCount": 6
+        },
+        {
+          "id": "81cfd65ab0",
+          "text": "Faden auf 10cm abschneiden und Loch schließen"
+        }
+      ]
+    },
+    {
+      "id": "5226c42f8b",
+      "title": "Innenseite Ohr (2×, Rosa)",
+      "steps": [
+        {
+          "id": "e3cdeaceee",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "acea129076",
+          "label": "Rnd 2",
+          "text": "6 INC",
+          "stitchCount": 12
+        },
+        {
+          "id": "ea7c68955b",
+          "label": "Rnd 3",
+          "text": "(INC, SC) x 6",
+          "stitchCount": 18
+        },
+        {
+          "id": "b398e2034c",
+          "text": "Faden auf 10cm abschneiden"
+        }
+      ]
+    },
+    {
+      "id": "357573e154",
+      "title": "Außenseite Ohr (2×, Grau)",
+      "steps": [
+        {
+          "id": "d8a223fdfe",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "11617cb78b",
+          "label": "Rnd 2",
+          "text": "6 INC",
+          "stitchCount": 12
+        },
+        {
+          "id": "47e5ca75c6",
+          "label": "Rnd 3",
+          "text": "(INC, SC) x 6",
+          "stitchCount": 18
+        },
+        {
+          "id": "2a7b0fdf3e",
+          "text": "Faden auf 10cm abschneiden"
+        }
+      ]
+    },
+    {
+      "id": "747623a19e",
+      "title": "Ohren verbinden (2×, Grau)",
+      "steps": [
+        {
+          "id": "17201b4835",
+          "text": "Mit den Rückseiten gegeneinander legen"
+        },
+        {
+          "id": "a30e42eac6",
+          "label": "Rnd 1",
+          "text": "CH, (INC, 2SC) x 6",
+          "stitchCount": 24
+        },
+        {
+          "id": "cd9f17d861",
+          "text": "Faden auf 25cm abschneiden und vernähen"
+        }
+      ]
+    },
+    {
+      "id": "c3f0439f5b",
+      "title": "Schnauze (Grau)",
+      "steps": [
+        {
+          "id": "9cb3d1aab1",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "55e1d9aecf",
+          "label": "Rnd 2",
+          "text": "6 SC",
+          "stitchCount": 6
+        },
+        {
+          "id": "dbc83fcb2f",
+          "label": "Rnd 3",
+          "text": "(INC, SC) x 3",
+          "stitchCount": 9
+        },
+        {
+          "id": "f313e483ab",
+          "label": "Rnd 4",
+          "text": "(INC, 2SC) x 3",
+          "stitchCount": 12
+        },
+        {
+          "id": "212d318321",
+          "label": "Rnd 5",
+          "text": "6 SC",
+          "note": "Diese Runde wird nur zur Hälfte gehäkelt"
+        },
+        {
+          "id": "6e7905c2f3",
+          "text": "Faden auf 25cm abschneiden und mit Füllwatte ausfüllen"
+        }
+      ]
+    },
+    {
+      "id": "31f8abd558",
+      "title": "Arme (2×, Grau)",
+      "steps": [
+        {
+          "id": "d75501ff0c",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "90af7775ed",
+          "label": "Rnd 2",
+          "text": "(INC, SC) x 3",
+          "stitchCount": 9
+        },
+        {
+          "id": "0ea076db4b",
+          "label": "Rnds 3-5",
+          "text": "9 SC",
+          "stitchCount": 9,
+          "repeat": 3
+        },
+        {
+          "id": "1fbc9dee12",
+          "label": "Rnd 6",
+          "text": "(DEC, SC) x 3",
+          "stitchCount": 6
+        },
+        {
+          "id": "ba55388cba",
+          "text": "Mit Füllwatte ausstopfen"
+        },
+        {
+          "id": "d92519b24f",
+          "label": "Rnds 7-16",
+          "text": "6 SC",
+          "stitchCount": 6,
+          "repeat": 10
+        },
+        {
+          "id": "90492308bd",
+          "text": "Arm doppelt falten und mit 3 SC zusammenhäkeln"
+        },
+        {
+          "id": "bd5c08da89",
+          "text": "Faden auf 25cm abschneiden"
+        }
+      ]
+    },
+    {
+      "id": "17161fb0ae",
+      "title": "Füße (2×, Grau)",
+      "steps": [
+        {
+          "id": "88c217d37b",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "3006284072",
+          "label": "Rnd 2",
+          "text": "6 INC",
+          "stitchCount": 12
+        },
+        {
+          "id": "d728f56f8e",
+          "label": "Rnds 3-4",
+          "text": "12 SC",
+          "stitchCount": 12,
+          "repeat": 2
+        },
+        {
+          "id": "00623a6730",
+          "label": "Rnd 5",
+          "text": "3 SC, 3 DEC, 3 SC",
+          "stitchCount": 9
+        },
+        {
+          "id": "2145b7fcc4",
+          "label": "Rnd 6",
+          "text": "3 SC, DEC (3 zusammenhäkeln), 3 SC",
+          "stitchCount": 7
+        },
+        {
+          "id": "577ba85f07",
+          "text": "Faden auf 25cm abschneiden und mit Füllwatte ausfüllen"
+        }
+      ]
+    },
+    {
+      "id": "8ee907956a",
+      "title": "Schwanz (Grau)",
+      "steps": [
+        {
+          "id": "563e707863",
+          "label": "Rnd 1",
+          "text": "CH, 3 SC in magic ring, SLST",
+          "stitchCount": 3
+        },
+        {
+          "id": "03fd998c64",
+          "label": "Rnds 2-3",
+          "text": "3 SC",
+          "stitchCount": 3,
+          "repeat": 2
+        },
+        {
+          "id": "29ee09f59d",
+          "label": "Rnd 4",
+          "text": "INC, 2 SC",
+          "stitchCount": 4
+        },
+        {
+          "id": "39ea45729e",
+          "label": "Rnds 5-19",
+          "text": "4 SC",
+          "stitchCount": 4,
+          "repeat": 15
+        },
+        {
+          "id": "42db9d4ae9",
+          "label": "Rnd 20",
+          "text": "INC, 3 SC",
+          "stitchCount": 5
+        },
+        {
+          "id": "5a6ca98257",
+          "label": "Rnds 21-25",
+          "text": "5 SC",
+          "stitchCount": 5,
+          "repeat": 5
+        },
+        {
+          "id": "df6aa0993c",
+          "text": "Faden auf 10cm abschneiden"
+        }
+      ]
+    },
+    {
+      "id": "4c2cf7d415",
+      "title": "Auge (Schwarz)",
+      "steps": [
+        {
+          "id": "96acf3f9e4",
+          "label": "Rnd 1",
+          "text": "CH, 5 SC in magic ring, SLST",
+          "stitchCount": 5
+        },
+        {
+          "id": "6a3b746189",
+          "text": "Faden auf 25cm abschneiden"
+        }
+      ]
+    },
+    {
+      "id": "92af4babc5",
+      "title": "Mütze (Rot)",
+      "steps": [
+        {
+          "id": "04ef2a9e58",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "435e80e743",
+          "text": "Ab hier alle Maschen nur in die hinteren Schlaufen häkeln"
+        },
+        {
+          "id": "6365452651",
+          "label": "Rnd 2",
+          "text": "6 INC",
+          "stitchCount": 12
+        },
+        {
+          "id": "9b3e545216",
+          "label": "Rnd 3",
+          "text": "(INC, SC) x 6",
+          "stitchCount": 18
+        },
+        {
+          "id": "83d623da2d",
+          "label": "Rnd 4",
+          "text": "(INC, 2SC) x 6",
+          "stitchCount": 24
+        },
+        {
+          "id": "ab9bb6cf66",
+          "label": "Rnd 5",
+          "text": "(INC, 3SC) x 6",
+          "stitchCount": 30
+        },
+        {
+          "id": "2cc278d3fc",
+          "label": "Rnd 6",
+          "text": "(INC, 4SC) x 6",
+          "stitchCount": 36
+        },
+        {
+          "id": "32a1ae8c31",
+          "label": "Rnd 7",
+          "text": "36 SC",
+          "stitchCount": 36
+        },
+        {
+          "id": "4da03da2be",
+          "label": "Rnd 8",
+          "text": "10 SC, 4 CH, 4 Maschen überspringen, 8 SC, 4 CH, 4 Maschen überspringen, 10 SC",
+          "stitchCount": 36
+        },
+        {
+          "id": "7018165ee5",
+          "label": "Rnd 9",
+          "text": "10 SC, 4 SC in die Luftmaschenkette, 8 SC, 4 SC in die Luftmaschenkette, 10 SC",
+          "stitchCount": 36
+        },
+        {
+          "id": "b3fb444552",
+          "label": "Rnd 10",
+          "text": "36 SC",
+          "stitchCount": 36
+        },
+        {
+          "id": "2655b6ee6c",
+          "label": "Rnd 11",
+          "text": "CH, 36 DC FLO",
+          "stitchCount": 36,
+          "note": "DC in die vorderen Schlaufen häkeln"
+        },
+        {
+          "id": "e9f5eaf685",
+          "text": "Faden auf 10cm abschneiden"
+        }
+      ]
+    },
+    {
+      "id": "197bf58350",
+      "title": "Bommel (Weiß)",
+      "steps": [
+        {
+          "id": "03878cc106",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "d07e970439",
+          "label": "Rnd 2",
+          "text": "(INC, SC) x 3",
+          "stitchCount": 9
+        },
+        {
+          "id": "ec96682811",
+          "label": "Rnds 3-4",
+          "text": "9 SC",
+          "stitchCount": 9,
+          "repeat": 2
+        },
+        {
+          "id": "16a1e6918a",
+          "label": "Rnd 5",
+          "text": "(DEC, SC) x 3",
+          "stitchCount": 6
+        },
+        {
+          "id": "8b9b9ba4ad",
+          "text": "Faden auf 25cm abschneiden und mit Füllwatte ausstopfen"
+        }
+      ]
+    },
+    {
+      "id": "5e4345dbb5",
+      "title": "Schal (Rot)",
+      "steps": [
+        {
+          "id": "0144a274a1",
+          "text": "61 CH",
+          "stitchCount": 61
+        },
+        {
+          "id": "ba5c1a9912",
+          "label": "Row 1",
+          "text": "Ab der 2. CH von der Nadel, 60 SC, wenden",
+          "stitchCount": 60
+        },
+        {
+          "id": "1049100cf2",
+          "label": "Rows 2-3",
+          "text": "CH, 60 SC BLO, wenden",
+          "stitchCount": 60,
+          "repeat": 2,
+          "note": "SC in die hinteren Schlaufen häkeln"
+        },
+        {
+          "id": "4f309dc4f4",
+          "text": "Faden auf 5cm abschneiden"
+        },
+        {
+          "id": "e12f613da5",
+          "text": "8 Fäden von jeweils 10cm Länge zuschneiden und an beiden Enden des Schals mit Kuhknoten befestigen"
+        }
+      ]
+    },
+    {
+      "id": "cfb10423e9",
+      "title": "Herzchen (Weiß)",
+      "steps": [
+        {
+          "id": "b7c2d681b7",
+          "label": "Rnd 1",
+          "text": "CH, 6 SC in magic ring, SLST",
+          "stitchCount": 6
+        },
+        {
+          "id": "4a3c6917bb",
+          "label": "Rnds 2-3",
+          "text": "6 SC",
+          "stitchCount": 6,
+          "repeat": 2
+        },
+        {
+          "id": "7af639402a",
+          "text": "Faden auf 5cm abschneiden (1. Spitze)"
+        },
+        {
+          "id": "4e7150ab95",
+          "text": "Wiederholen für die 2. Spitze"
+        },
+        {
+          "id": "4b65c1dfc6",
+          "text": "Über beide Spitzen wie folgt weiterhäkeln:"
+        },
+        {
+          "id": "741e6de6d4",
+          "label": "Rnd 4",
+          "text": "CH, 3 SC in die letzte Runde der ersten Spitze, 6 SC in die letzte Runde der zweiten Spitze, 3 SC in die verbleibenden Maschen der ersten Spitze",
+          "stitchCount": 12
+        },
+        {
+          "id": "71240eb82e",
+          "label": "Rnd 5",
+          "text": "12 SC",
+          "stitchCount": 12
+        },
+        {
+          "id": "4e9acc7cde",
+          "label": "Rnd 6",
+          "text": "(DEC, 2SC) x 3",
+          "stitchCount": 9
+        },
+        {
+          "id": "1e832368b9",
+          "label": "Rnd 7",
+          "text": "(DEC, SC) x 3",
+          "stitchCount": 6
+        },
+        {
+          "id": "3e866ee33c",
+          "label": "Rnd 8",
+          "text": "3 DEC",
+          "stitchCount": 3
+        },
+        {
+          "id": "2ca1c50608",
+          "text": "Faden auf 10cm abschneiden"
+        }
+      ]
+    },
+    {
+      "id": "46b1d261c8",
+      "title": "Zusammennähen",
+      "steps": [
+        {
+          "id": "1c1977c215",
+          "text": "Alles zusammennähen"
+        }
+      ]
+    }
+  ],
+  "materials": {
+    "yarn": "Grau, Rosa, Schwarz, Rot, Weiß",
+    "other": ["Füllwatte"]
+  }
+}

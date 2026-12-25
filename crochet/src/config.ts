@@ -4,6 +4,8 @@ export const DEFAULT_TERMINOLOGY = "US";
 
 export const STORAGE_KEYS = {
   progress: (projectId: string) => `progress:${projectId}`,
+  /** Personal working order of the sections (section ids). */
+  order: (projectId: string) => `order:${projectId}`,
   customProjects: "custom-projects",
   draft: (projectId: string) => `draft:${projectId}`,
   settings: "settings",

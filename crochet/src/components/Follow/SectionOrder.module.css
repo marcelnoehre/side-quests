@@ -1,0 +1,88 @@
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding-right: 4px;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+
+.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.dragging .row {
+  transition: transform 0.15s;
+}
+
+.dragging .lifted {
+  position: relative;
+  z-index: 1;
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.5);
+  transition: none;
+}
+
+/* touch-action: a finger on the handle drags the row instead of scrolling */
+.handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  align-self: stretch;
+  color: var(--muted);
+  font-size: 1.3rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.dragging .handle {
+  cursor: grabbing;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px 6px 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.done {
+  color: var(--done);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.arrow {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.arrow:hover {
+  background: var(--panel);
+}
+
+.arrow[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
