@@ -5,9 +5,11 @@ import styles from "./PushNext.module.css";
 type Props = {
   /** Best pick first. */
   suggestions: readonly Suggestion<Brawler>[];
+  /** The goal of the even push. */
+  goal: number;
 };
 
-export function PushNext({ suggestions }: Props) {
+export function PushNext({ suggestions, goal }: Props) {
   if (suggestions.length === 0) return null;
 
   return (
@@ -15,12 +17,12 @@ export function PushNext({ suggestions }: Props) {
       <h2
         id="push-next"
         className={styles.title}
-        title="Brawlers in the first prestige that need the fewest wins in a row to reach their next 100 trophies"
+        title={`Brawlers that need the fewest wins in a row to reach the goal of ${goal}`}
       >
         Push next
       </h2>
       <ol className={styles.list}>
-        {suggestions.map(({ brawler, goal, missing, wins }) => (
+        {suggestions.map(({ brawler, missing, wins }) => (
           <li
             key={brawler.id}
             className={styles.item}

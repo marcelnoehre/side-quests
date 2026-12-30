@@ -32,35 +32,46 @@ describe("pushSuggestions", () => {
     trophies,
     winStreak,
   });
-  const names = (list: ReturnType<typeof brawler>[], count?: number) =>
-    pushSuggestions(list, count).map((s) => s.brawler.name);
+  const names = (list: ReturnType<typeof brawler>[], goal: number) =>
+    pushSuggestions(list, goal).map((s) => s.brawler.name);
 
-  it("only considers brawlers from 1000 to 1999 trophies", () => {
+  it("only considers brawlers from 1000 trophies up to the goal", () => {
     expect(
-      names([
-        brawler("below", 999),
-        brawler("first", 1000),
-        brawler("last", 1999),
-        brawler("above", 2000),
-      ]),
-    ).toEqual(["last", "first"]);
+      names(
+        [
+          brawler("new", 999),
+          brawler("lowest", 1000),
+          brawler("close", 1299),
+          brawler("done", 1300),
+          brawler("near the next step", 1499),
+        ],
+        1300,
+      ),
+    ).toEqual(["close", "lowest"]);
   });
 
   it("ranks by wins, so a streak can beat a smaller gap", () => {
-    // 60 missing without a streak: 6 wins; 65 missing on a streak of 10: 4 wins
+    // 60 missing without a streak: 5 wins; 65 missing on a streak of 10: 4 wins
     expect(
-      names([brawler("closer", 1240), brawler("streak", 1235, 10)]),
+      names([brawler("closer", 1240), brawler("streak", 1235, 10)], 1300),
     ).toEqual(["streak", "closer"]);
   });
 
   it("breaks ties by missing trophies", () => {
-    expect(names([brawler("a", 1291), brawler("b", 1295)])).toEqual(["b", "a"]);
+    expect(names([brawler("a", 1291), brawler("b", 1295)], 1300)).toEqual([
+      "b",
+      "a",
+    ]);
   });
 
-  it("returns the goal, gap and wins of at most five brawlers", () => {
-    const list = Array.from({ length: 7 }, (_, i) => brawler(`${i}`, 1954));
-    const result = pushSuggestions(list);
+  it("returns the gap and wins of at most five brawlers", () => {
+    const list = Array.from({ length: 7 }, (_, i) => brawler(`${i}`, 1254));
+    const result = pushSuggestions(list, 1300);
     expect(result).toHaveLength(5);
-    expect(result[0]).toMatchObject({ goal: 2000, missing: 46, wins: 4 });
+    expect(result[0]).toMatchObject({ missing: 46, wins: 4 });
+  });
+
+  it("is empty without a goal", () => {
+    expect(pushSuggestions([brawler("new", 500)], 0)).toEqual([]);
   });
 });

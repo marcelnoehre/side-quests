@@ -68,7 +68,7 @@ export default function App() {
       columns: columnCount(data.brawlers),
       median: medianTrophies(data.brawlers),
       push,
-      suggestions: pushSuggestions(data.brawlers),
+      suggestions: pushSuggestions(data.brawlers, push.goal),
       dividers,
       hasGoalLine: lines.some((line) => line.goal),
       hasPrestigeLines: lines.some((line) => line.prestige.length > 0),
@@ -106,7 +106,7 @@ export default function App() {
         now={state.loadedAt}
       />
 
-      <PushNext suggestions={derived.suggestions} />
+      <PushNext suggestions={derived.suggestions} goal={derived.push.goal} />
 
       <div className={styles.controls}>
         <p className={styles.legend}>

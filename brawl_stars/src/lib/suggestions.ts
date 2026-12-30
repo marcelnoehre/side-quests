@@ -1,10 +1,9 @@
 import {
   MAX_STREAK_BONUS,
+  PUSH_FLOOR,
   SUGGESTION_COUNT,
-  SUGGESTION_RANGE,
   WIN_TROPHIES,
 } from "../config.ts";
-import { stepGoal, stepIndex } from "./buckets.ts";
 
 /** Trophies for the next win when the last `winStreak` games were won. */
 export function trophiesForWin(winStreak: number): number {
@@ -25,30 +24,29 @@ export function winsNeeded(missing: number, winStreak: number): number {
 
 export type Suggestion<T> = {
   brawler: T;
-  /** The next step, e.g. 1300 for a brawler at 1254. */
-  goal: number;
+  /** Trophies still missing to the goal. */
   missing: number;
   wins: number;
 };
 
 /**
- * The first-prestige brawlers that need the fewest wins to reach their next step. Ties go
- * to the brawler missing fewer trophies, then to the order of the input.
+ * The brawlers of the even push (see `pushGoal`) that need the fewest wins to reach its
+ * goal. Brawlers already at the goal or below the push floor are left out. Ties go to the
+ * brawler missing fewer trophies, then to the order of the input.
  */
 export function pushSuggestions<
   T extends { trophies: number; winStreak: number },
->(brawlers: readonly T[], count: number = SUGGESTION_COUNT): Suggestion<T>[] {
+>(
+  brawlers: readonly T[],
+  goal: number,
+  count: number = SUGGESTION_COUNT,
+): Suggestion<T>[] {
   return brawlers
-    .filter(
-      ({ trophies }) =>
-        trophies >= SUGGESTION_RANGE.from && trophies < SUGGESTION_RANGE.to,
-    )
+    .filter(({ trophies }) => trophies >= PUSH_FLOOR && trophies < goal)
     .map((brawler) => {
-      const goal = stepGoal(stepIndex(brawler.trophies));
       const missing = goal - brawler.trophies;
       return {
         brawler,
-        goal,
         missing,
         wins: winsNeeded(missing, brawler.winStreak),
       };

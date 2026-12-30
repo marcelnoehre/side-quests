@@ -10,8 +10,8 @@ one row per brawler, one column per 100 trophies. Built for pushing all brawlers
   the lowest brawler) and gold lines mark the prestige levels at 1000, 2000 and 3000. The
   goal and its to-go numbers only count brawlers with 1000+ trophies, so new brawlers don't
   pull the goal down.
-- "Push next" at the top suggests the 5 brawlers with 1000 to 1999 trophies that need the
-  fewest wins in a row to reach their next 100. A win counts 10 trophies plus 1 per win of
+- "Push next" at the top suggests the 5 brawlers that need the fewest wins in a row to reach
+  the goal of the even push. A win counts 10 trophies plus 1 per win of
   the current streak (at most +10).
 
 Trophies only: nothing about ranked is fetched, stored or shown.
