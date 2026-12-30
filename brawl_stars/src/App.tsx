@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./App.module.css";
+import { PushNext } from "./components/PushNext/PushNext.tsx";
 import { Summary } from "./components/Summary/Summary.tsx";
 import { TrophyGrid } from "./components/TrophyGrid/TrophyGrid.tsx";
 import type { TrophyGridHandle } from "./components/TrophyGrid/TrophyGrid.tsx";
@@ -7,6 +8,7 @@ import { columnCount } from "./lib/buckets.ts";
 import { DEFAULT_SORT, SORT_MODES, sortBrawlers } from "./lib/sort.ts";
 import type { SortMode } from "./lib/sort.ts";
 import { dividerRows, medianTrophies, pushGoal } from "./lib/stats.ts";
+import { pushSuggestions } from "./lib/suggestions.ts";
 import type { PlayerData } from "./types.ts";
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/player.json`;
@@ -66,6 +68,7 @@ export default function App() {
       columns: columnCount(data.brawlers),
       median: medianTrophies(data.brawlers),
       push,
+      suggestions: pushSuggestions(data.brawlers),
       dividers,
       hasGoalLine: lines.some((line) => line.goal),
       hasPrestigeLines: lines.some((line) => line.prestige.length > 0),
@@ -102,6 +105,8 @@ export default function App() {
         columns={derived.columns}
         now={state.loadedAt}
       />
+
+      <PushNext suggestions={derived.suggestions} />
 
       <div className={styles.controls}>
         <p className={styles.legend}>

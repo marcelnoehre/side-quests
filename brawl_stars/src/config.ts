@@ -22,3 +22,15 @@ export const PRESTIGE_THRESHOLDS = [1000, 2000, 3000];
  * this many trophies, so freshly unlocked brawlers don't pull the goal down.
  */
 export const PUSH_FLOOR = 1000;
+
+/** Trophies for a win without a win streak. */
+export const WIN_TROPHIES = 10;
+
+/** Each win of the current streak adds one trophy to the next win, up to this many. */
+export const MAX_STREAK_BONUS = 10;
+
+/** The push suggestions only look at brawlers in the first prestige: from, up to (excl.). */
+export const SUGGESTION_RANGE = { from: 1000, to: 2000 };
+
+/** How many brawlers are suggested to push next. */
+export const SUGGESTION_COUNT = 5;
