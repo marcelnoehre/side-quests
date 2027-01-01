@@ -13,6 +13,10 @@ one row per brawler, one column per 100 trophies. Built for pushing all brawlers
 - "Push next" at the top suggests the 5 brawlers that need the fewest wins in a row to reach
   the goal of the even push. A win counts 10 trophies plus 1 per win of
   the current streak (at most +10).
+- "Goal for" limits the goal, its to-go numbers and "Push next" to one brawler class or a
+  custom set of brawlers; the grid then shows only those. The choice is kept in the browser's
+  local storage. The API has no class data, so classes are listed by hand in
+  `src/data/brawlerClasses.ts`; add new brawlers there.
 
 Trophies only: nothing about ranked is fetched, stored or shown.
 

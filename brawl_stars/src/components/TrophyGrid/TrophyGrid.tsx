@@ -23,7 +23,7 @@ import styles from "./TrophyGrid.module.css";
 type Column = { step: number; color: string; ink: string };
 
 type Props = {
-  /** Owned brawlers, already sorted. */
+  /** The brawlers selected for the goal, already sorted. */
   brawlers: readonly Brawler[];
   /** Locked brawlers to list at the top; empty to hide them. */
   locked: readonly BrawlerMeta[];
@@ -105,6 +105,21 @@ export const TrophyGrid = forwardRef<TrophyGridHandle, Props>(
       if (target) el.scrollLeft = target.offsetLeft - headers[0].offsetWidth;
     }, [firstOpenStep]);
 
+    // On low screens the page scrolls too. Marks when the grid is fully in view, so that
+    // swipes move the page until then and the grid's rows only afterwards (see the CSS).
+    useEffect(() => {
+      const el = scroller.current;
+      if (!el) return;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          el.toggleAttribute("data-in-view", entry.intersectionRatio >= 0.97);
+        },
+        { threshold: 0.97 },
+      );
+      observer.observe(el);
+      return () => observer.disconnect();
+    }, []);
+
     // Where a smooth jump is heading until it ends, so a click during the animation
     // moves on from there instead of picking the same line again.
     const jumpingTo = useRef<number>();
@@ -142,7 +157,10 @@ export const TrophyGrid = forwardRef<TrophyGridHandle, Props>(
               { once: true },
             );
           }
-          el.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+          const behavior = smooth ? "smooth" : "auto";
+          el.scrollTo({ top, behavior });
+          // On low screens the grid itself may be below the fold.
+          el.scrollIntoView({ block: "nearest", behavior });
         },
       }),
       [],

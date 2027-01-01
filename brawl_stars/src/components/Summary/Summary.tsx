@@ -1,7 +1,8 @@
 import { PRESTIGE_ICON_URL, PUSH_FLOOR } from "../../config.ts";
 import { stepEnd, stepStart } from "../../lib/buckets.ts";
 import { stepColor } from "../../lib/colors.ts";
-import { averageTrophies, pushGoal, stepCounts } from "../../lib/stats.ts";
+import { averageTrophies, stepCounts } from "../../lib/stats.ts";
+import type { PushGoal } from "../../lib/stats.ts";
 import { formatAge, isStale } from "../../lib/time.ts";
 import type { PlayerData } from "../../types.ts";
 import styles from "./Summary.module.css";
@@ -9,15 +10,16 @@ import styles from "./Summary.module.css";
 type Props = {
   data: PlayerData;
   columns: number;
+  /** The even push of the brawlers selected for the goal. */
+  push: PushGoal;
   /** Timestamp to measure the data's age against. */
   now: number;
 };
 
-export function Summary({ data, columns, now }: Props) {
+export function Summary({ data, columns, push, now }: Props) {
   const { player, brawlers, fetchedAt } = data;
   const counts = stepCounts(brawlers);
-  const { goal, remaining, remainingAverage, missingTrophies, share } =
-    pushGoal(brawlers);
+  const { goal, remaining, remainingAverage, missingTrophies, share } = push;
   const stale = isStale(fetchedAt, now);
 
   return (
@@ -73,25 +75,25 @@ export function Summary({ data, columns, now }: Props) {
           {goal > 0 && (
             <>
               <div
-                title={`Brawlers with ${PUSH_FLOOR} to ${goal - 1} trophies`}
+                title={`Selected brawlers with ${PUSH_FLOOR} to ${goal - 1} trophies`}
               >
                 <dt>Below {goal}</dt>
                 <dd>{remaining}</dd>
               </div>
               <div
-                title={`Average trophies of the ${remaining} brawlers with ${PUSH_FLOOR} to ${goal - 1} trophies`}
+                title={`Average trophies of the ${remaining} selected brawlers with ${PUSH_FLOOR} to ${goal - 1} trophies`}
               >
                 <dt>To-go Average</dt>
                 <dd>{remainingAverage}</dd>
               </div>
               <div
-                title={`Trophies needed to get every brawler with ${PUSH_FLOOR}+ to ${goal}`}
+                title={`Trophies needed to get every selected brawler with ${PUSH_FLOOR}+ to ${goal}`}
               >
                 <dt>Trophies To-go</dt>
                 <dd>{missingTrophies}</dd>
               </div>
               <div
-                title={`Share of brawlers with ${PUSH_FLOOR}+ trophies that have reached ${goal}`}
+                title={`Share of selected brawlers with ${PUSH_FLOOR}+ trophies that have reached ${goal}`}
               >
                 <dt>At {goal}+</dt>
                 <dd>{Math.round(share * 100)}%</dd>

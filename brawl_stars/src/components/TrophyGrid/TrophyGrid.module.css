@@ -322,7 +322,33 @@
   }
 
   .name,
-  .extra {
+  .extra:not(.streak) {
     display: none;
+  }
+
+  /* The win streak goes below the trophies */
+  .numbers {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    line-height: 1;
+  }
+
+  .streak {
+    align-self: flex-start;
+    font-size: 12px;
+  }
+}
+
+/* Phones in landscape: too low for header and grid together. The page scrolls (see
+   App.module.css) and the grid can take up the whole screen. */
+@media (max-height: 500px) {
+  .scroller {
+    flex: none;
+    max-height: calc(100svh - 16px);
+  }
+
+  .scroller:not([data-in-view]) {
+    overflow-y: hidden;
   }
 }

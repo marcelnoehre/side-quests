@@ -31,3 +31,6 @@ export const MAX_STREAK_BONUS = 10;
 
 /** How many brawlers are suggested to push next. */
 export const SUGGESTION_COUNT = 5;
+
+/** Prefix of all localStorage keys; the site shares its origin with the other side quests. */
+export const STORAGE_PREFIX = "brawl-stars:v1:";

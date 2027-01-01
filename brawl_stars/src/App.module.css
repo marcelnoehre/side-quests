@@ -111,3 +111,12 @@
     display: none;
   }
 }
+
+/* Phones in landscape: let the page scroll instead of squeezing the grid */
+@media (max-height: 500px) {
+  .app {
+    height: auto;
+    min-height: 100dvh;
+    padding-bottom: 8px;
+  }
+}
